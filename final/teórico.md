@@ -32,7 +32,7 @@
         - [𝑂(𝑛⁴): Implementación Estándar](#hungaro-estandar)
         - [𝑂(𝑛⁴): Implementación Optimizada](#hungaro-optimizado)
 4. [Complejidad Computacional (15, 16)](<#complejidad-computacional>)
-    - [3-color (15)](#3-color-es-np-completo)
+    - [3-color](#3-color-es-np-completo)
     - [Matrimonio 3D (16)](<#matrimonio-3d>)
 5. [Códigos](<#códigos>)
     - [Cota de Hamming (12)](<#cota-de-hamming>)
@@ -57,8 +57,8 @@
       - [10. Matrimonio de König](<#matrimonio-de-kőnig>)
       - [11. Complejidad del Húngaro](<#complejidad-del-algoritmo-húngaro>)
       - [12. Cota de Hamming](<#cota-de-hamming>)
-      - [13. (Falta) Distancia Mínima y Matriz de Chequeo](<#teorema-de-la-distancia-mínima-y-la-matriz-de-chequeo>)
-      - [14. (Falta) Polinomio Generador](<#polinomio-generador>)
+      - [13. Distancia Mínima y Matriz de Chequeo](<#teorema-de-la-distancia-mínima-y-la-matriz-de-chequeo>)
+      - [14. Polinomio Generador](<#polinomio-generador>)
 
 ---
 
@@ -1956,8 +1956,38 @@ veamos cuanto vale |𝑆𝑟(𝑣)|:
 
 ### Teorema de la Distancia Mínima y la Matriz de Chequeo
 
-Teo. Sea 𝐶 un código lineal con matriz de chequeo 𝐻.
+Teo. Sea 𝐶 ≠ {0} un código lineal con matriz de chequeo 𝐻.
   Entonces 𝛿(𝐶) es el mínimo número de columnas LD de 𝐻
+
+Prueba:
+
+Sea 𝐻^(𝑗) la columna 𝑗-ésima de 𝐻.
+
+1. Tomemos un conjunto de 𝑠 columnas linealmente dependientes
+  𝐻^(𝑗₁), …, 𝐻^(𝑗ₛ), con 𝑗₁, …, 𝑗ₛ distintos.
+    - => Existen escalares 𝑐₁, …, 𝑐ₛ, no todos nulos,
+      tales que ∑ᵣ 𝑐ᵣ𝐻^(𝑗ᵣ) = 0.
+2. Definimos 𝑤 = ∑ᵣ 𝑐ᵣ𝑒ⱼᵣ,
+  donde 𝑒ⱼ es el vector que tiene un 1 en la coordenada 𝑗 y ceros en las demás.
+    - => 𝐻𝑤ᵀ = ∑ᵣ 𝑐ᵣ𝐻^(𝑗ᵣ) = 0,
+    - así que 𝑤 ∈ 𝐶 = Nu(𝐻).
+    - Como los índices son distintos y no todos los coeficientes son nulos,
+      - 𝑤 ≠ 0;
+      - además, su peso es a lo sumo 𝑠.
+    - Por definición:
+      𝛿(𝐶) = min{wt(𝑢) : 𝑢 ∈ 𝐶 - {0}} = wt_min(𝐶).
+      Como 𝑤 ∈ 𝐶 y 𝑤 ≠ 0, 𝛿(𝐶) ≤ wt(𝑤) ≤ 𝑠.
+      Para todo conjunto de columnas LD
+      - => 𝛿(𝐶) ≤ 𝑚
+        donde 𝑚 es el mínimo número de columnas LD de 𝐻.
+
+Para la otra desigualdad, sea 𝑣 ∈ 𝐶 de peso 𝛿(𝐶).
+Como el código es binario,
+  => 𝑣 = ∑_{𝑟=1}^{𝛿(𝐶)} 𝑒ᵢᵣ para los índices distintos donde 𝑣 tiene un 1.
+Como 𝐻𝑣ᵀ = 0, resulta ∑ᵣ 𝐻^(𝑖ᵣ) = 0.
+=> esas 𝛿(𝐶) columnas son linealmente dependientes y 𝑚 ≤ 𝛿(𝐶).
+
+Con ambas desigualdades, 𝛿(𝐶) = 𝑚. ■
 
 ### Códigos cíclicos
 
@@ -1972,3 +2002,55 @@ Sea 𝐶 cíclico y 𝑔(𝑥) su polinomio generador. Entonces
 3. 𝑔𝑟(𝑔(𝑥)) = 𝑛 − 𝑘 con 𝑘 = dim𝐶
 4. 𝑔(𝑥) | 1 + 𝑥^𝑛
 5. Si 𝑔(𝑥) = 𝑔0 + 𝑔1𝑥 + … , entonces 𝑔0 = 1
+
+Prueba:
+
+Asumimos 𝐶 ≠ {0}; así, 𝑔 es un polinomio no nulo de grado menor que 𝑛.
+
+##### Partes 1 y 2
+
+Sea 𝐶₁ = {𝑝(𝑥) : gr(𝑝) < 𝑛 y 𝑔(𝑥) | 𝑝(𝑥)} y
+𝐶₂ = {𝑣(𝑥) ⊙ 𝑔(𝑥) : 𝑣 es un polinomio cualquiera}.
+Como 𝑔(𝑥) ∈ 𝐶 y 𝐶 es un ideal
+del anillo de polinomios módulo 1 + 𝑥ⁿ, 𝑣 ⊙ 𝑔 ∈ 𝐶 para todo 𝑣,
+pues en el cociente 𝑣 representa su clase módulo 1 + 𝑥ⁿ; equivalentemente,
+𝑣 ⊙ 𝑔 = (𝑣 mod (1 + 𝑥ⁿ)) ⊙ 𝑔.
+Por lo tanto, 𝐶₂ ⊆ 𝐶.
+
+Tomemos 𝑝 ∈ 𝐶 y dividámoslo por 𝑔: 𝑝 = 𝑞𝑔 + 𝑟, con gr(𝑟) < gr(𝑔).
+En aritmética sobre {0,1}, 𝑟 = 𝑝 + 𝑞𝑔.
+Como gr(𝑟) < gr(𝑔) < 𝑛, reducir módulo 1 + 𝑥ⁿ no cambia 𝑟 ni 𝑝,
+y obtenemos 𝑟 = 𝑝 + (𝑞 ⊙ 𝑔). Ambos términos pertenecen a 𝐶, así que 𝑟 ∈ 𝐶.
+
+Pero 𝑔 es el polinomio no nulo de menor grado de 𝐶 y gr(𝑟) < gr(𝑔);
+por lo tanto, 𝑟 = 0. Así, 𝑝 = 𝑞𝑔 y 𝑝 ∈ 𝐶₁. Luego 𝐶 ⊆ 𝐶₁.
+
+Finalmente, si 𝑝 ∈ 𝐶₁, existe 𝑞 tal que 𝑝 = 𝑞𝑔.
+Como gr(𝑝) < 𝑛, 𝑝 = 𝑝 mod (1 + 𝑥ⁿ) = 𝑞 ⊙ 𝑔,
+de modo que 𝑝 ∈ 𝐶₂.
+Así, 𝐶₁ ⊆ 𝐶₂ ⊆ 𝐶 y 𝐶 = 𝐶₁ = 𝐶₂. ■
+
+##### Parte 3
+
+Sea 𝑡 = gr(𝑔).
+Por las partes anteriores,
+los elementos de 𝐶 son los múltiplos 𝑞𝑔 de grado menor que 𝑛.
+Esto equivale a pedir gr(𝑞) < 𝑛 − 𝑡.
+Hay 2^(𝑛−𝑡) polinomios binarios 𝑞 con esa condición, incluido 𝑞 = 0.
+La aplicación 𝑞 ↦ 𝑞𝑔 es inyectiva porque 𝔽₂[𝑥] es un dominio de
+integridad y 𝑔 ≠ 0.
+Entonces |𝐶| = 2^(𝑛−𝑡). Como dim(𝐶) = 𝑘, también |𝐶| = 2^𝑘;
+por lo tanto, 𝑘 = 𝑛 − 𝑡 y gr(𝑔) = 𝑛 − 𝑘. ■
+
+##### Parte 4
+
+Dividimos 1 + 𝑥ⁿ por 𝑔 y escribimos 1 + 𝑥ⁿ = 𝑞𝑔 + 𝑟,
+con gr(𝑟) < gr(𝑔) < 𝑛. Al reducir módulo 1 + 𝑥ⁿ,
+el lado izquierdo se anula y 𝑟 no cambia, así que 0 = (𝑞 ⊙ 𝑔) + 𝑟.
+Como estamos en característica 2, queda 𝑟 = 𝑞 ⊙ 𝑔 ∈ 𝐶.
+Por la minimalidad del grado de 𝑔, necesariamente 𝑟 = 0.
+Por lo tanto, 𝑔(𝑥) | (1 + 𝑥ⁿ). ■
+
+##### Parte 5
+
+Falta.
