@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD060 -->
+
 # teórico
 
 ## Contents
@@ -19,10 +21,16 @@
     - [Wave (Tarjan) (05)](#wave-tarjan)
       - [Complejidad de Wave (05)](<#complejidad-de-wave>)
 3. [Bipartitos y matchings](<#bipartitos-y-matchings>)
+    - [Reducción a flujo](<#reducción-a-flujo>)
+    - [Representación matricial y caminos alternados](<#representación-matricial-y-caminos-alternados>)
     - [Teorema de Hall (09)](<#teorema-de-hall>)
     - [Matrimonio de Kőnig (10)](<#matrimonio-de-kőnig>)
+    - [Teorema de Kőnig sobre coloreo de lados](<#teorema-de-kőnig-sobre-coloreo-de-lados>)
+    - [Matchings pesados](<#matchings-pesados>)
     - [Algoritmo Húngaro (11)](<#algoritmo-húngaro>)
       - [Complejidad del algoritmo Húngaro (11)](<#complejidad-del-algoritmo-húngaro>)
+        - [𝑂(𝑛⁴): Implementación Estándar](#hungaro-estandar)
+        - [𝑂(𝑛⁴): Implementación Optimizada](#hungaro-optimizado)
 4. [Complejidad Computacional (15, 16)](<#complejidad-computacional>)
     - [3-color (15)](#3-color-es-np-completo)
     - [Matrimonio 3D (16)](<#matrimonio-3d>)
@@ -31,7 +39,7 @@
     - [Distancia Mínima y Matriz de Chequeo (13)](<#teorema-de-la-distancia-mínima-y-la-matriz-de-chequeo>)
     - [Cíclicos (14)](<#códigos-cíclicos>)
       - [Polinomio Generador (14)](<#polinomio-generador>)
-6. listas de temas
+6. Listas de Temas:
     - A:
       - [01. Complejidad de Edmonds-Karp](<#complejidad-de-edmonds-karp>)
       - [02. 𝑏𝑘(𝑥) ≤ 𝑏𝑘+1(𝑥)](<#𝑏𝑘𝑥--𝑏𝑘1𝑥>)
@@ -47,7 +55,7 @@
       - [08. Baby Brooks](<#baby-brooks>)
       - [09. Teorema de Hall](<#teorema-de-hall>)
       - [10. Matrimonio de König](<#matrimonio-de-kőnig>)
-      - [11. (Falta) Complejidad del Húngaro](<#complejidad-del-algoritmo-húngaro>)
+      - [11. Complejidad del Húngaro](<#complejidad-del-algoritmo-húngaro>)
       - [12. Cota de Hamming](<#cota-de-hamming>)
       - [13. (Falta) Distancia Mínima y Matriz de Chequeo](<#teorema-de-la-distancia-mínima-y-la-matriz-de-chequeo>)
       - [14. (Falta) Polinomio Generador](<#polinomio-generador>)
@@ -664,7 +672,7 @@ al menos un lado saliente hacia el siguiente nivel.
   - cmp(PODAR) + cmp(caminos) = 𝑂(𝑚) + 𝑂(𝑛𝑚) = 𝑂(𝑛𝑚)
 
 ∵ cmp(Dinitz) = max(𝑂(𝑚), cmp(hallar blocking flow)) * 𝑂(𝑛)
-=> cmp(Dinitz) = max(𝑂(𝑚), 𝑂(𝑛𝑚)) × 𝑂(𝑛) = 𝑂(𝑛𝑚) × 𝑂(𝑛) = 𝑂(𝑛^2𝑚)
+=> cmp(Dinitz) = max(𝑂(𝑚), 𝑂(𝑛𝑚)) × 𝑂(𝑛) = 𝑂(𝑛𝑚) × 𝑂(𝑛) = 𝑂(𝑛²𝑚)
 
 Dinitz-Even:
 
@@ -719,7 +727,7 @@ while (1) {
   cmp (hallar blocking flow) = 𝑂(𝑚 palabras) * 𝑂(𝑛 por palabra) = 𝑂(𝑛𝑚)
 
 ∵ cmp(Even) = max(𝑂(𝑚), cmp(hallar blocking flow)) * 𝑂(𝑛)
-=> cmp(Even) = max(𝑂(𝑚), 𝑂(𝑛𝑚)) × 𝑂(𝑛) = 𝑂(𝑛𝑚) × 𝑂(𝑛) = 𝑂(𝑛^2𝑚) ■
+=> cmp(Even) = max(𝑂(𝑚), 𝑂(𝑛𝑚)) × 𝑂(𝑛) = 𝑂(𝑛𝑚) × 𝑂(𝑛) = 𝑂(𝑛²𝑚) ■
 
 #### Distancia en NAs
 
@@ -984,6 +992,89 @@ Un matching en 𝐺 es un subgrafo 𝑀 ⊆ 𝐺 tal que 𝑑_𝑀(𝑣) = 1 par
 Def.  Sean 𝐺 = (𝑉, 𝐸) un grafo y 𝑀 ⊆ 𝐺 un matching.
 Decimos que 𝑀 es maximal si |𝐸(𝑀)| ≥ |𝐸(𝑀′)| para todo matching 𝑀′ ⊆ 𝐺.
 
+Def. Un matching es perfecto si cubre todos los vértices de 𝐺.
+En un grafo bipartito con partes 𝑋 e 𝑌,
+para que exista un matching perfecto se necesita |𝑋| = |𝑌|.
+
+Def. Un matching es completo sobre 𝑋 (o de 𝑋 a 𝑌)
+si cubre todos los vértices de 𝑋; esto requiere |𝑋| ≤ |𝑌|.
+Si |𝑋| = |𝑌|, todo matching completo sobre 𝑋 es perfecto.
+
+### Reducción a flujo
+
+Def. Sea 𝐺 bipartito con partes 𝑋 e 𝑌.
+La network asociada 𝑁 se construye agregando
+una fuente 𝓈 y un resumidero 𝓉, y orientando sus lados así:
+
+- 𝓈 → 𝑥 para todo 𝑥 ∈ 𝑋.
+- 𝑥 → 𝑦 por cada lado 𝑥𝑦 ∈ 𝐸(𝐺), con 𝑥 ∈ 𝑋 e 𝑦 ∈ 𝑌.
+- 𝑦 → 𝓉 para todo 𝑦 ∈ 𝑌.
+- Todos los lados tienen capacidad 1.
+
+Teo. Si 𝑓 es un flujo entero en 𝑁, los lados 𝑥𝑦 con 𝑓(𝑥 → 𝑦) = 1
+forman un matching y su tamaño es 𝓋(𝑓).
+
+Prueba:
+Como las capacidades valen 1 y 𝑓 es entero, cada lado lleva 0 o 1 unidad.
+A cada 𝑥 ∈ 𝑋 le entra flujo solo desde 𝓈; por conservación,
+si sale flujo de 𝑥, sale una unidad por un único lado 𝑥 → 𝑦.
+Análogamente, a cada 𝑦 ∈ 𝑌 le puede llegar flujo desde a lo sumo un 𝑥.
+Entonces los lados con flujo 1 forman un matching.
+Su tamaño es el flujo que sale de 𝓈, es decir, 𝓋(𝑓). ■
+
+Teo. Dado un matching 𝑀, existe un flujo entero 𝑓 en 𝑁 cuyo valor es |𝐸(𝑀)|.
+
+Prueba:
+Definimos 𝑓(𝓈 → 𝑥) = 1 si 𝑥 está cubierto por 𝑀;
+𝑓(𝑥 → 𝑦) = 1 si 𝑥𝑦 ∈ 𝑀; y 𝑓(𝑦 → 𝓉) = 1 si 𝑦 está cubierto por 𝑀.
+El resto de los lados lleva 0.
+Este flujo es la unión de caminos 𝓈 → 𝑥 → 𝑦 → 𝓉,
+uno por cada lado 𝑥𝑦 ∈ 𝑀, y su valor es |𝐸(𝑀)|. ■
+
+∴ los matchings de tamaño máximo se corresponden con los flujos enteros maximales.
+
+Alg. Para hallar un matching de tamaño máximo:
+
+1. Construir la network asociada.
+2. Hallar un flujo entero maximal, por ejemplo con Edmonds-Karp o Dinitz.
+3. Tomar los lados 𝑥𝑦 con 𝑓(𝑥 → 𝑦) = 1.
+
+Obs. En el primer network auxiliar de Dinitz,
+los caminos aumentantes tienen la forma 𝓈 → 𝑥 → 𝑦 → 𝓉.
+Aumentar el flujo por uno agrega el lado 𝑥𝑦 al matching.
+
+### Representación matricial y caminos alternados
+
+Def. La matriz bipartita 𝐴 de un grafo con partes 𝑋 e 𝑌
+tiene una fila por cada vértice de 𝑋 y una columna por cada vértice de 𝑌.
+En un grafo sin pesos, 𝐴ᵢⱼ = 1 si existe el lado y 0 si no.
+La matriz de adyacencia completa, ordenando primero 𝑋 y luego 𝑌,
+tiene la forma por bloques:
+⎡ 0   A ⎤
+⎣ Aᵀ  0 ⎦
+
+En una matriz de costos, la entrada es el costo del lado;
+se puede usar ∞ para indicar que el lado no existe.
+
+Prop. Todo camino aumentante en un grafo bipartito alterna lados
+que no están en el matching y lados que sí están:
+𝓈 → 𝑥ᵢ₁ → 𝑦ᵢ₁ ← 𝑥ᵢ₂ → 𝑦ᵢ₂ ← ⋯ ← 𝑥ᵢᵣ → 𝑦ᵢᵣ → 𝓉.
+
+Prueba:
+Al invertir el camino se agregan 𝑟 lados y se eliminan 𝑟−1;
+por tanto, el tamaño del matching aumenta exactamente en 1. ■
+
+Alg. Búsqueda matricial de un camino aumentante
+
+1. Etiquetar desde 𝓈 todas las filas libres.
+2. Para cada fila etiquetada,
+  etiquetar sus columnas vecinas que todavía no estén etiquetadas.
+3. Si una columna etiquetada está emparejada, etiquetar también su fila pareja.
+4. Repetir los pasos 2 y 3 mientras aparezcan nuevas etiquetas.
+5. Si se alcanza una columna libre,
+  reconstruir el camino alternante siguiendo las etiquetas e
+  invertir el estado de sus lados.
+
 ### Teorema de Hall
 
 Teo. Sea 𝐺 = (𝑉, 𝐸) bipartito con partes 𝑋 e 𝑌.
@@ -1114,19 +1205,401 @@ otra forma de verlo:
 ∴ hay matching completo de 𝑋 a 𝑌 y |𝑋| = |𝑌|
 => hay matching perfecto ■
 
-### Algoritmo Húngaro
+### Teorema de Kőnig sobre coloreo de lados
 
-#### Complejidad del algoritmo Húngaro
+Teo. (Vizing) Para todo grafo 𝐺, Δ(𝐺) ≤ χ(𝐺) ≤ Δ(𝐺)+1.
 
-Teo. La complejidad del algoritmo "minimizar la suma",
-también llamado "algoritmo húngaro",
-tal como fue dado en clase haciéndolo a mano, es 𝑂(𝑛^4)
-
-Teo. El algoritmo húngaro se puede codificar con complejidad 𝑂(𝑛^3).
+Teo. (Kőnig) Si 𝐺 es bipartito, entonces χ(𝐺) = Δ(𝐺).
 
 Prueba:
 
-salteado por ahora
+1. si 𝐺 es regular, hacemos inducción en Δ.
+    - Para Δ = 1, los lados son disjuntos y basta un color.
+    - Si Δ > 1, por el teorema del matrimonio existe un matching perfecto.
+    - Al quitarlo, queda un grafo bipartito (Δ−1)-regular.
+    - Por hipótesis inductiva se colorea con Δ−1 colores;
+    - asignando un color nuevo al matching perfecto obtenemos un coloreo con Δ colores.
+
+2. Para el caso general, se puede completar 𝐺 a un grafo bipartito Δ-regular 𝐻,
+agregando copias de las partes y lados hasta completar los grados.
+Al restringir a 𝐺 un coloreo de 𝐻 se obtiene χ(𝐺) ≤ χ(𝐻) = Δ(𝐻) = Δ(𝐺).
+Junto con la cota inferior Δ(𝐺) ≤ χ(𝐺), concluimos la igualdad. ■
+
+### Matchings pesados
+
+Def. Un matching pesado tiene un peso asociado a cada lado.
+
+#### Minimizar el máximo
+
+Alg. (Gross)
+
+1. Ordenar los pesos distintos de los lados.
+2. Elegir un umbral μ y eliminar los lados de peso mayor que μ.
+3. Comprobar si el grafo restante tiene un matching perfecto.
+   - Si lo tiene, el óptimo es ≤ μ.
+   - Si no lo tiene, μ es demasiado bajo.
+4. Hacer búsqueda binaria sobre los pesos ordenados hasta hallar el menor umbral
+  que permite un matching perfecto.
+
+Para una matriz 𝑛 × 𝑛 hay a lo sumo 𝑛² pesos distintos y,
+por tanto, 𝑂(log 𝑛) comprobaciones.
+
+Prop. En el peor caso, el grafo es completo y tiene 𝑛² lados.
+Ordenar los pesos cuesta 𝑂(𝑛² log 𝑛).
+Edmonds-Karp encuentra un matching en 𝑂(𝑚𝑛),
+porque cada aumento incrementa el flujo en 1 y el valor está acotado por 𝑛.
+Para esta network bipartita, Dinic tiene complejidad 𝑂(𝑚√𝑛).
+Con búsqueda binaria, el costo dominante es 𝑂(𝑛³ log 𝑛) con Edmonds-Karp
+y 𝑂(𝑛²√𝑛 log 𝑛) con Dinic.
+
+### Algoritmo Húngaro
+
+Dada una matriz de costos 𝐶 de tamaño 𝑛 × 𝑛,
+buscamos una permutación σ de {1,…,𝑛} que minimice la suma de 𝐶_{𝑖,σ(𝑖)}.
+El algoritmo Húngaro resuelve este problema de matching perfecto de costo mínimo.
+
+Prop. El algoritmo usa las siguientes propiedades obvias:
+
+1. Si todas las entradas son no negativas y hay un matching perfecto de ceros,
+  ese matching tiene costo 0 y es óptimo.
+2. Restar una constante a una fila o columna desplaza el costo de
+  todos los matchings perfectos por la misma cantidad;
+  por eso no cambia cuál es óptimo.
+
+Alg. (Húngaro)
+
+1. Restar el mínimo de cada fila a todas las entradas de esa fila.
+2. Restar el mínimo de cada columna a todas las entradas de esa columna.
+3. Buscar un matching de ceros
+    - Si es perfecto, terminar.
+    - Si no es perfecto:
+        1. buscar caminos alternados desde una fila libre
+        2. obtener el conjunto 𝑆 de filas etiquetadas
+        3. obtener el conjunto Γ(𝑆) de columnas etiquetadas, con |𝑆| > |Γ(𝑆)|.
+        4. Hallar 𝑚 (mínimo en filas de 𝑆 y columnas fuera de Γ(𝑆))
+        5. Restar 𝑚 a cada fila de 𝑆 y sumar 𝑚 a cada columna de Γ(𝑆).
+        6. Volver al paso 3.
+
+El cambio hace aparecer un cero nuevo sin volver negativas las entradas y
+conserva los ceros del matching actual.
+
+#### Mecánica de Búsqueda y Cambio de Matriz
+
+Sea 𝑀 un matching parcial compuesto exclusivamente por aristas de costo cero
+(𝐶_{𝑥, 𝑦} = 0):
+
+- 𝑆 ⊆ 𝑋: Conjunto de filas etiquetadas, al comienzo de cada fase elegimos una
+  fila libre 𝑥_0 como raíz y empezamos con 𝑆 = {𝑥_0}.
+  El matching y los potenciales persisten entre fases; las etiquetas de
+  búsqueda se reinician.
+- Γ(𝑆) ⊆ 𝑌 : Conjunto de columnas alcanzables desde S
+  mediante aristas de costo cero; es decir,
+  columnas etiquetadas durante la búsqueda.
+- 𝑆ᶜ = 𝑋 - 𝑆 y Γ(𝑆)ᶜ = 𝑌 - Γ(𝑆): Sus respectivos complementos.
+
+Una fase de extensión partiendo de un matching parcial 𝑀
+y una fila libre fija 𝑥_0:
+
+1. Búsqueda en el subgrafo de ceros:
+    - Inicializamos 𝑆 = {𝑥_0} y Γ(𝑆) = ∅.
+    - Mientras existan filas en 𝑆 sin escanear:
+      - Tomamos una fila 𝑥 ∈ 𝑆 y revisamos sus columnas buscando ceros
+        (𝐶_{𝑥, 𝑦} = 0) con 𝑦 ∉ Γ(𝑆).
+      - Cada vez que alcanzamos una columna 𝑦 ∉ Γ(𝑆),
+        la etiquetamos y la agregamos a Γ(𝑆):
+        - Si 𝑦 está libre, hallamos un camino aumentante desde 𝑥_0 hasta 𝑦,
+          invertimos sus aristas para incrementar |𝑀| en 1 y cerramos la fase.
+        - Si 𝑦 está emparejada en 𝑀 con una fila 𝑧,
+          etiquetamos 𝑧 y la agregamos a 𝑆 para explorarla.
+
+2. Cambio de matriz (cuando la búsqueda se bloquea):
+    - Si todas las filas de 𝑆 fueron escaneadas
+      sin hallar una columna libre en Γ(𝑆), entonces:
+      - Cada columna de Γ(𝑆) está emparejada con una fila distinta de 𝑆 - {𝑥_0},
+        y recíprocamente toda fila de 𝑆 - {𝑥_0} ingresó desde
+        su columna emparejada en Γ(𝑆). Por tanto, |𝑆| = |Γ(𝑆)| + 1,
+        de donde |𝑆| > |Γ(𝑆)| y |Γ(𝑆)| <= n - 1, garantizando que Γ(𝑆)ᶜ != ∅.
+      - Como ya se examinaron todos los ceros desde 𝑆 y no se alcanzó
+        ninguna columna fuera de Γ(𝑆),
+        no existen ceros en la submatriz 𝑆 × Γ(𝑆)ᶜ.
+        Dado que los costos son finitos y no negativos:
+          0 < 𝑚 = min{ 𝐶_{𝑥, 𝑦} : 𝑥 ∈ 𝑆, 𝑦 ∈ Γ(𝑆)ᶜ } < +∞
+      - Actualizamos la matriz de costos 𝐶 a 𝐶' realizando:
+        - Restar 𝑚 a todas las filas 𝑥 ∈ 𝑆.
+        - Sumar 𝑚 a todas las columnas 𝑦 ∈ Γ(𝑆).
+
+(Nota: Esta operación equivale a restar 𝑚 en 𝑆 × Γ(𝑆)ᶜ,
+sumar 𝑚 en 𝑆ᶜ × Γ(𝑆), y dejar intactos los cuadrantes
+𝑆 × Γ(𝑆) y 𝑆ᶜ × Γ(𝑆)ᶜ).
+
+#### Lema de Invarianza y Progreso (Acotación de cambios de matriz)
+
+> Lema. Tras un cambio de matriz, todas las entradas de 𝐶'
+  siguen siendo no negativas,
+  las aristas del matching 𝑀 y del árbol alternante actual conservan costo cero,
+  y al continuar la búsqueda sin reiniciar, o bien se extiende el matching 𝑀,
+  o bien el conjunto 𝑆 crece estrictamente (|𝑆_nuevo| > |𝑆|).
+
+Prueba:
+
+- No negatividad:
+  En 𝑆 × Γ(𝑆)ᶜ, toda entrada es al menos 𝑚, por lo que tras restar 𝑚 resulta
+  𝐶'_{𝑥, 𝑦} >= 0. En 𝑆ᶜ × Γ(𝑆) las entradas aumentan en 𝑚;
+  en 𝑆 × Γ(𝑆) se resta 𝑚 por fila y se suma 𝑚 por columna (quedando invariantes);
+  y en 𝑆ᶜ × Γ(𝑆)ᶜ no se modifican.
+  Así, 𝐶'_{𝑥, 𝑦} >= 0 para todo (𝑥, 𝑦).
+- Preservación de ceros actuales:
+  Los únicos elementos cuyo valor aumenta están en 𝑆ᶜ × Γ(𝑆).
+  Sin embargo, toda columna 𝑦 ∈ Γ(𝑆) ya fue revisada;
+  si estuviera emparejada en 𝑀 con alguna fila 𝑥,
+  dicha fila 𝑥 habría sido agregada a 𝑆. Por lo tanto,
+  no existe ninguna arista de 𝑀 ni arista explorada
+  del árbol alternante en 𝑆ᶜ × Γ(𝑆). Ningún cero relevante se pierde.
+- Progreso estricto:
+  Por definición de 𝑚, aparece al menos un nuevo cero
+  en algún par (𝑥, 𝑦) ∈ 𝑆 × Γ(𝑆)ᶜ.
+  Como 𝑥 ∈ 𝑆 y 𝑦 ∉ Γ(𝑆), la columna 𝑦 recibe una etiqueta desde 𝑥
+  y entra en Γ(𝑆). Al revisar 𝑦:
+  - Si 𝑦 está libre, se completa un camino aumentante y |𝑀| aumenta en 1.
+  - Si 𝑦 está emparejada con una fila 𝑧, entonces 𝑧 ∉ 𝑆
+    (ya que toda fila no raíz de 𝑆 entró por su columna emparejada,
+    que ya pertenece a Γ(𝑆), y la raíz 𝑥_0 es libre).
+    Se etiqueta 𝑧 y se agrega a 𝑆, logrando |𝑆_nuevo| >= |S| + 1. ■
+
+#### Complejidad del algoritmo Húngaro
+
+Teo. dependiendo de cómo se gestionen las búsquedas de caminos aumentantes y
+las actualizaciones de la matriz de costos,
+el algoritmo presenta tres complejidades:
+
+- 𝑂(𝑛⁵)
+  - Implementación ingenua (naif)
+  - descartando el matching parcial y recalculando desde cero
+    tras cada cambio de matriz.
+- 𝑂(𝑛⁴)
+  - Implementación estándar (de lápiz y papel)
+  - preservando el matching parcial y el árbol alternante tras actualizar la matriz.
+- 𝑂(𝑛³)
+  - Implementación optimizada en computadora mediante potenciales duales y mantenimiento
+    dinámico de mínimos por columna.
+
+Prueba:
+
+Paso 0:
+
+1. Restar el mínimo de cada fila a todos los elementos de esa fila,
+  y luego el mínimo de cada columna a todos los elementos de esa columna.
+  Esto toma O(𝑛²).
+    - Para cada una de las 𝑛 filas/columnas, se recorren las 𝑛 columnas/filas
+      para hallar el mínimo (2 · 𝑛 · 𝑛 = 2𝑛² comparaciones)
+    - Se vuelven a recorrer para restar (2𝑛² restas). Total: 4𝑛² = 𝑂(𝑛²).
+2. Construir un matching inicial greedy 𝑀_0 tomando ceros independientes.
+  Esto también toma 𝑂(𝑛²).
+    - Se recorren las n × n celdas de la matriz en 𝑂(𝑛²).
+    - Si hay un 0 en 𝑥, 𝑦 y 𝑥 e 𝑦 no están usadas, se agrega 𝑥𝑦 a 𝑀_0 y
+      se marcan 𝑥 e 𝑦 en 𝑂(1).
+    - En total: 𝑂(𝑛²).
+
+Entonces, el costo del paso 0 es: 𝑂(𝑛²) + 𝑂(𝑛²) = 𝑂(𝑛²).
+
+Como 1 <= |𝑆| <= 𝑛, el Lema de Invarianza y Progreso garantiza que en cada
+fase ocurren a lo sumo 𝑛 cambios de matriz antes de que la búsqueda encuentre
+una columna libre y extienda |𝑀| en 1.
+Dado que |𝑀| <= 𝑛, necesitaremos a lo sumo 𝑂(𝑛) fases de extensión
+para alcanzar un matching perfecto (|𝑀| = 𝑛).
+
+Dejando el costo como:
+
+> 𝑇_total = 𝑂(𝑛²) + 𝑂(𝑛) · 𝑇_ext
+>
+> - Dónde 𝑇_ext es el costo de incrementar |𝑀| en 1
+
+##### 𝑂(𝑛⁴): Implementación Estándar {#hungaro-estandar}
+
+Teo. La complejidad del algoritmo "minimizar la suma",
+también llamado "algoritmo húngaro",
+tal como fue dado en clase haciéndolo a mano, es 𝑂(𝑛⁴)
+
+Prueba:
+
+- Costo de una extensión:
+  - Para extender 𝑀 ejecutamos una búsqueda de camino aumentante (tipo BFS/Edmonds-Karp)
+    sobre el subgrafo de ceros:
+      1. Costo de exploración del grafo de ceros:
+          - Cada vez que una fila 𝑥 entra en 𝑆,
+            recorremos sus 𝑛 columnas buscando ceros (𝑂(𝑛)).
+            Como una fila entra en 𝑆 a lo sumo una vez por fase de extensión,
+            el escaneo total de filas es 𝑂(𝑛²).
+          - Cada vez que una columna 𝑦 entra en Γ(𝑆), verificamos en 𝑂(1)
+            si está libre (en cuyo caso encontramos un camino aumentante)
+            o si está matcheada con alguna fila 𝑧
+            (en cuyo caso etiquetamos 𝑧 y la agregamos a 𝑆).
+      2. Costo de cada cambio de matriz (ω):
+          - Calcular 𝑚 = min{ 𝐶_{𝑥, 𝑦} : 𝑥 ∈ 𝑆, 𝑦 ∈ Γ(𝑆)ᶜ}
+            recorre a lo sumo 𝑛² entradas (𝑂(𝑛²)).
+          - Restar 𝑚 a las filas de 𝑆 y sumarlo a las columnas de Γ(𝑆)
+            modifica a lo sumo 𝑛 filas y 𝑛 columnas de longitud 𝑛 (𝑂(𝑛²)).
+            En ese mismo recorrido sobre 𝑆 × Γ(𝑆)ᶜ se identifican los ceros nuevos
+            y se etiquetan las columnas recién alcanzadas sin necesidad de reescanear
+            las filas ya procesadas de 𝑆.
+          - Por tanto, cada cambio de matriz toma tiempo ω = 𝑂(𝑛²).
+  - Cambios de matriz (ϕ):
+    - Dado que 1 <= |S| <= 𝑛, por el Lema de Invarianza y Progreso
+      pueden ocurrir a lo sumo ϕ <= 𝑛 = 𝑂(𝑛) cambios de matriz
+      antes de que el matching se extienda.
+  - Así, el costo de una fase de extensión es:
+    - 𝑇_ext = exploración BFS + ϕ cambios · ω actualización
+    - 𝑇_ext = 𝑂(𝑛²) + 𝑂(𝑛) · 𝑂(𝑛²) = 𝑂(𝑛³)
+
+Sustituyendo en la complejidad total:
+
+𝑇_total = 𝑂(𝑛²) + 𝑂(𝑛) · 𝑂(𝑛³) = 𝑂(𝑛⁴)
+
+##### 𝑂(𝑛³): Implementación Optimizada {#hungaro-optimizado}
+
+Teo. El algoritmo húngaro se puede codificar con complejidad 𝑂(𝑛³).
+
+Prueba:
+Para pasar de 𝑂(𝑛⁴) a 𝑂(𝑛³),
+reducimos el costo de cada cambio de matriz de 𝑂(𝑛²) a 𝑂(𝑛) dentro de una fase.
+Suponemos que las operaciones aritméticas y las comparaciones cuestan 𝑂(1).
+
+- Persistencia entre fases:
+  - Estructuras globales:
+    - Los potenciales RF y SC se inicializan en cero una sola vez
+      después de las reducciones iniciales de filas y columnas,
+      y se conservan hasta el final.
+    - Estructuras por fase
+      Al iniciar cada fase se reinician la raíz, 𝑆, Γ(𝑆), la cola, pred y mS.
+  - Invariante del matching:
+    Al aumentar el matching, los lados que se agregan
+    pertenecen al camino aumentante y tienen costo reducido cero.
+    El matching actualizado sigue compuesto por ceros efectivos de C̃.
+
+- Truco 1: Actualización implícita mediante potenciales
+  - En vez de modificar las 𝑛² entradas de 𝐶,
+  mantenemos dos arreglos de tamaño 𝑛:
+    - RF[𝑥] acumula lo restado a la fila 𝑥.
+    - SC[𝑦] acumula lo sumado a la columna 𝑦.
+  - El costo reducido de una entrada se calcula en 𝑂(1):
+    - C̃[𝑥, 𝑦] = 𝐶[𝑥, 𝑦] − RF[𝑥] + SC[𝑦].
+
+  - Cuando ocurre un cambio de matriz con mínimo 𝑚:
+      1. Para cada 𝑥 ∈ 𝑆, actualizar RF[𝑥] ← RF[𝑥] + 𝑚.
+      2. Para cada 𝑦 ∈ Γ(𝑆), actualizar SC[𝑦] ← SC[𝑦] + 𝑚.
+    - Actualizar ambos arreglos cuesta 𝑂(𝑛), en vez de 𝑂(𝑛²).
+      - El signo de SC es positivo porque el costo reducido es
+        - 𝐶[𝑥, 𝑦] − RF[𝑥] + SC[𝑦].
+
+- Truco 2: Mínimos incrementales por columna
+  - Obs. 𝑚 = min_{𝑦 ∈ Γ(𝑆)ᶜ} (min_{𝑥 ∈ 𝑆} (C̃_{𝑥, 𝑦}))
+  - Para cada columna no etiquetada 𝑦, mantenemos dos arreglos auxiliares:
+      1. mS[𝑦] (holgura): el menor costo reducido observado
+        desde las filas ya exploradas 𝑆_esc ⊆ 𝑆:
+          mS[𝑦] = min{𝐶[𝑥, 𝑦] − RF[𝑥] + SC[𝑦] : 𝑥 ∈ 𝑆_esc}.
+      2. pred[𝑦]: la fila de 𝑆_esc que alcanza ese mínimo;
+        permite reconstruir el camino aumentante en 𝑂(1) por lado.
+    - Invariante de holgura:
+      - Para cada columna no etiquetada, mS[𝑦] es el mínimo
+      - reducido entre las filas ya exploradas y
+      - pred[𝑦] señala una fila que alcanza el mínimo.
+      - Si todavía no se exploró ninguna fila, mS[𝑦] = ∞.
+      - Cuando la cola queda vacía, 𝑆_esc = 𝑆 y 𝑚 = min{mS[𝑦] : 𝑦 ∉ Γ(𝑆)}.
+
+- Ciclo de vida de mS[𝑦]
+    1. Inicialización, 𝑂(𝑛):
+      Al comenzar una fase
+        asignar mS[𝑦] = ∞ y pred[𝑦] = −1 para cada columna 𝑦
+    2. Al agregar una fila 𝑥 a 𝑆:
+      Recorrer solo las columnas no etiquetadas 𝑦 ∉ Γ(𝑆) y calcular C̃[𝑥, 𝑦].
+      Esta condición evita sobrescribir predecesores y
+      previene ciclos al reconstruir el camino.
+        - Si C̃[𝑥, 𝑦] = 0, etiquetar 𝑦 con predecesor 𝑥.
+          - Si 𝑦 está libre, completar el camino aumentante.
+          - Si 𝑦 está emparejada con una fila 𝑧, agregar 𝑧 a 𝑆 y a la cola.
+        - Si C̃[𝑥, 𝑦] > 0 y es menor que mS[𝑦],
+            actualizar mS[𝑦] ← C̃[𝑥, 𝑦] y pred[𝑦] ← 𝑥.
+        - Cada fila se agrega a 𝑆 a lo sumo una vez,
+            por lo que explorar filas y actualizar holguras cuesta 𝑂(𝑛²) por fase.
+    3. Cuando la cola queda vacía:
+        Hallar 𝑚 = min{mS[𝑦] : 𝑦 ∉ Γ(𝑆)}.
+        Como |𝑆| > |Γ(𝑆)| y la matriz es completa, hay columnas pendientes y
+        0 < 𝑚 < ∞. Hallar el mínimo cuesta 𝑂(𝑛).
+    4. Actualizar potenciales y holguras:
+        Actualizar RF y SC como se indicó antes y, para cada columna pendiente 𝑦,
+        actualizar mS[𝑦] ← mS[𝑦] − 𝑚.
+        El mínimo y los potenciales se actualizan en 𝑂(𝑛),
+        sin volver a recorrer la matriz.
+    5. Procesar los nuevos ceros:
+        Cada columna pendiente cuya holgura llegó a cero tiene un cero efectivo
+        con predecesor pred[𝑦]. Etiquetarla y:
+        - si está libre, completar el camino aumentante;
+        - si está emparejada con una fila 𝑧 ∉ 𝑆, agregar 𝑧 a 𝑆 y a la cola.
+    6. Continuar la búsqueda antes de calcular otro mínimo global.
+        Repetir desde el paso 2 hasta aumentar el matching;
+        luego iniciar una nueva fase desde otra fila libre.
+
+Restar 𝑚 a las holguras pendientes conserva el invariante:
+todas las candidatas de una columna bajan en la misma cantidad,
+de modo que el mínimo disminuye en 𝑚 y pred[𝑦] no cambia.
+Al procesar una fila nueva,
+su costo reducido se compara con el mínimo actualizado.
+En cada cambio, al menos una columna alcanza holgura cero;
+si está emparejada, su fila pareja aún no pertenece a 𝑆 y se agrega.
+Por tanto, hay a lo sumo 𝑛 cambios por fase.
+
+- Cálculo de la complejidad
+  - En cada una de las 𝑂(𝑛) fases se realizan estas operaciones:
+    <!-- markdownlint-disable MD013 -->
+    | Operación            | Detalle                                          | Costo |
+    | -------------------- | ------------------------------------------------ | ----- |
+    | Exploración de filas | Escanear las filas agregadas a 𝑆 y actualizar mS | 𝑂(𝑛²) |
+    | Cambios de matriz    | A lo sumo 𝑂(𝑛) cambios, cada uno de 𝑂(𝑛)         | 𝑂(𝑛²) |
+    | Total por fase       | Exploración y cambios                            | 𝑂(𝑛²) |
+    <!-- markdownlint-enable MD013 -->
+  - El costo total, incluidas las reducciones iniciales, es:
+    - 𝑇_total = 𝑂(𝑛²) + 𝑂(𝑛) · 𝑂(𝑛²) = 𝑂(𝑛³).
+■
+
+###### Alcance del modelo aritmético
+
+- Costos reales:
+  En el modelo RAM real se supone que
+    la suma, la resta y la comparación exactas cuestan 𝑂(1).
+- Costos enteros:
+  El número de operaciones es 𝑂(𝑛³), independiente de la magnitud de los costos.
+  Si 𝑈 es el costo máximo después de la reducción inicial,
+  el costo óptimo es a lo sumo 𝑛𝑈.
+  En cada cambio, el objetivo dual ∑_𝑥 RF[𝑥] − ∑_𝑦 SC[𝑦] aumenta en 𝑚,
+  pues |𝑆| − |Γ(𝑆)| = 1, y no supera el costo óptimo.
+  Así, cada potencial queda acotado por 𝑛𝑈 y su longitud binaria es
+  𝑂(log 𝑛 + log 𝑈).
+- Costos racionales:
+  Se pueden eliminar denominadores multiplicando la matriz por su producto
+  y aplicar el mismo argumento, con una cota fuertemente polinomial.
+- Punto flotante:
+  Las comparaciones exactas con cero no son confiables por el redondeo y
+  pueden ocultar ceros o generar falsos ceros;
+  se necesita una tolerancia numérica para garantizar terminación y corrección.
+
+##### Nota sobre la variante $𝑂(𝑛⁵)$
+
+Si después de cada actualización de la matriz se descartan tanto las etiquetas
+como el matching 𝑀 y se inician las búsquedas desde todas las filas libres,
+el algoritmo debe recalcular desde cero un matching máximo en el grafo de ceros:
+
+- Costo por recálculo — 𝑂(𝑛³):
+  - Se requieren a lo sumo 𝑛 aumentos y cada búsqueda de camino aumentante toma
+    𝑂(𝑛²) mediante BFS o DFS.
+- Cantidad de recálculos — 𝑂(𝑛²):
+  Por la descomposición de Dulmage–Mendelsohn,
+  mientras el tamaño del matching máximo no cambie,
+  el conjunto de filas alcanzables es independiente del matching elegido.
+  Cada nuevo cero habilita una columna antes inalcanzable:
+    si está emparejada, añade su fila asociada al conjunto de alcanzables;
+    si está libre, el matching crece y arranca una nueva fase.
+    Esto acota el proceso a 𝑂(𝑛) actualizaciones por fase y 𝑂(𝑛) fases en total.
+- Complejidad total: 𝑂(𝑛²) · 𝑂(𝑛³) = 𝑂(𝑛⁵)
 
 ---
 
@@ -1145,25 +1618,25 @@ Se deben demostrar dos condiciones fundamentales:
   Dada una solución propuesta, se puede verificar en tiempo polinomial.
 2. **Si es NP-Hard:**
   Todos los problemas en NP pueden reducirse a él en tiempo polinomial
-  (para esto, probaremos $3SAT \leq_P 3COLOR$).
+  (para esto, probaremos $3SAT <=q_P 3COLOR$).
 
 entonces
 
 1. 3-COLOR es NP
     - Una solución propuesta es una asignación de colores $C: V \to \{0, 1, 2\}$
-      para los $n$ vértices del grafo.
-    - Se verifica recorriendo todas las aristas $uv \in E$ y
-      comprobando que $C(u) \neq C(v)$.
+      para los 𝑛 vértices del grafo.
+    - Se verifica recorriendo todas las aristas $uv ∈ E$ y
+      comprobando que $C(u) !=q C(v)$.
     - Esta verificación tiene una complejidad de $O(m)$,
-      con $m = \vert{}E\vert{}$, lo cual es claramente polinomial.
+      con 𝑚 = |E|$, lo cual es claramente polinomial.
 
-2. 3-COLOR es NP-Hard ($3SAT \leq_P 3COLOR$)
+2. 3-COLOR es NP-Hard ($3SAT <=q_P 3COLOR$)
 
 Debemos transformar en tiempo polinomial una instancia $B$ de 3SAT
 en un grafo $G$, mostrando que $B$ es satisfacible $\iff$ $G$ es 3-colorable.
 
-Sabemos que $B$ es de la forma $D_1 \land \dots \land D_m$ con variables $x_1,
-\dots, x_n$, donde cada cláusula es $D_j = l_{j1} \lor l_{j2} \lor l_{j3}$,
+Sabemos que $B$ es de la forma $D_1 \land \dots \land D_𝑚 con variables $𝑥_1,
+\dots, x_𝑛, donde cada cláusula es $D_j = l_{j1} \lor l_{j2} \lor l_{j3}$,
 y $l_{jk}$ es una variable o su negación.
 
 **Construcción del Grafo $G$ (Gadgets):**
@@ -1174,18 +1647,18 @@ $\bigcup_{j=1}^m \{a_{j1}, a_{j2}, a_{j3}, e_{j1}, e_{j2}, e_{j3}\}$ (cláusulas
 $\cup$ $\{CAPI, t\}$ (vértices base).
 - **Aristas $E(G)$:**
 - Triángulos de variables:
-  $\{(u_i, t), (t, w_i), (w_i, u_i)\}$ para $i = 1, \dots, n$.
+  $\{(u_i, t), (t, w_i), (w_i, u_i)\}$ para $i = 1, \dots, 𝑛.
 - Garras de cláusulas:
   $\{(a_{j1}, a_{j2}), (a_{j2}, a_{j3}), (a_{j3}, a_{j1})\}$ y
-  $\{(a_{jr}, e_{jr})\}$ para $j = 1, \dots, m$ y $r = 1,2,3$.
+  $\{(a_{jr}, e_{jr})\}$ para $j = 1, \dots, 𝑚 y $r = 1,2,3$.
 - Conexiones base:
-  $\{(CAPI, e_{jr})\}$ para $j = 1, \dots, m$ y $r = 1,2,3$
+  $\{(CAPI, e_{jr})\}$ para $j = 1, \dots, 𝑚 y $r = 1,2,3$
   $\{(CAPI, t)\}$.
 - Conexiones de literales:
-  $\{(e_{jr}, v(l_{jr}))\}$ donde $v(l_{jr}) = u_q$ si el literal es $x_q$,
-  o $v(l_{jr}) = w_q$ si el literal es $\neg x_q$.
+  $\{(e_{jr}, v(l_{jr}))\}$ donde $v(l_{jr}) = u_q$ si el literal es $𝑥_q$,
+  o $v(l_{jr}) = w_q$ si el literal es $!=g x_q$.
 
-$\chi(G) \leq 3 \implies B$ satisfacible
+$\chi(G) <=q 3 \implies B$ satisfacible
 
 - Como en $G$ hay triángulos, necesitamos al menos 3 colores: $\chi(G) = 3$.
 - Sea $C$ un coloreo propio de $G$ con colores $\{T, F, Z\}$.
@@ -1197,21 +1670,21 @@ $\chi(G) \leq 3 \implies B$ satisfacible
 
 - Para probar que $B(\vec{b}) = 1$, hay que ver que
   $\forall j, \exists r : l_{jr}(\vec{b}) = 1$.
-- Sea $j \in \{1, \dots, m\}$. Como los $a_{jr}$ forman un triángulo,
+- Sea $j ∈ \{1, \dots, m\}$. Como los $a_{jr}$ forman un triángulo,
   uno de ellos debe tener el color de $t$.
   Es decir, $\exists r : C(a_{jr}) = C(t) = F$.
-- Como $e_{jr}a_{jr} \in E(G) \implies C(e_{jr}) \neq C(a_{jr}) = F$.
-- Como $e_{jr}(CAPI) \in E(G) \implies C(e_{jr}) \neq C(CAPI) = T$.
+- Como $e_{jr}a_{jr} ∈ E(G) \implies C(e_{jr}) !=q C(a_{jr}) = F$.
+- Como $e_{jr}(CAPI) ∈ E(G) \implies C(e_{jr}) !=q C(CAPI) = T$.
 - Por lo tanto, obligatoriamente **$C(e_{jr}) = Z$**.
-- Como $e_{jr}v(l_{jr}) \in E(G) \implies C(v(l_{jr})) \neq C(e_{jr}) = Z$.
-- Como $tv(l_{jr}) \in E(G) \implies C(v(l_{jr})) \neq C(t) = F$.
+- Como $e_{jr}v(l_{jr}) ∈ E(G) \implies C(v(l_{jr})) !=q C(e_{jr}) = Z$.
+- Como $tv(l_{jr}) ∈ E(G) \implies C(v(l_{jr})) !=q C(t) = F$.
 - Por lo tanto, obligatoriamente **$C(v(l_{jr})) = T$** (el color de CAPI).
 - Al tener el vértice el color de CAPI,
   esto implica por nuestra definición que el literal es verdadero:
   $l_{jr}(\vec{b}) = 1$.
 - Como esto ocurre para toda cláusula $j$, $B$ es satisfacible $\blacksquare$
 
-$B$ satisfacible $\implies \chi(G) \leq 3$
+$B$ satisfacible $\implies \chi(G) <=q 3$
 
 Supongamos que $B$ es satisfacible por una asignación de verdad $\vec{b}$.
 Construiremos un 3-coloreo válido para $G$ usando los colores $\{T, F, Z\}$.
@@ -1247,7 +1720,7 @@ Construiremos un 3-coloreo válido para $G$ usando los colores $\{T, F, Z\}$.
 
 Como pudimos asignar colores válidos a todos los vértices del grafo $G$ sin que
 ninguna arista conecte dos vértices del mismo color,
-concluimos que $G$ es 3-colorable ($\chi(G) \leq 3$) $\blacksquare$
+concluimos que $G$ es 3-colorable ($\chi(G) <=q 3$) $\blacksquare$
 
 ### Matrimonio 3D
 
