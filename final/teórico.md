@@ -32,7 +32,7 @@
         - [𝑂(𝑛⁴): Implementación Estándar](#hungaro-estandar)
         - [𝑂(𝑛⁴): Implementación Optimizada](#hungaro-optimizado)
 4. [Complejidad Computacional (15, 16)](<#complejidad-computacional>)
-    - [3-color](#3-color-es-np-completo)
+    - [3-color (15)](#3-color-es-np-completo)
     - [Matrimonio 3D (16)](<#matrimonio-3d>)
 5. [Códigos](<#códigos>)
     - [Cota de Hamming (12)](<#cota-de-hamming>)
@@ -48,7 +48,7 @@
       - [05. Complejidad de Wave](<#complejidad-de-wave>)
       - [06. Distancia en NAs](<#distancia-en-nas>)
     - B:
-      - [15. 3-color (15)](#3-color-es-np-completo)
+      - [15. 3-color](#3-color-es-np-completo)
       - [16. Matrimonio 3D](<#matrimonio-3d>)
     - C:
       - [07. Max flow Min cut](<#ƒ-flujo-maximal--corte-minimal-𝑆--𝓋ƒ--cap𝑆-de-final>)
@@ -66,7 +66,7 @@
 
 ### Grafos
 
-Def. 1 Una grafo es un par 𝐺 = (𝑉, 𝐸) con
+Def. 1 Un grafo es un par 𝐺 = (𝑉, 𝐸) con
   𝑉 (vértices) un conjunto cualquiera
   𝐸 (aristas) ⊆ {𝐴 ⊆ 𝑉 : |𝐴| = 2} = {{u,v} : u,v ∈ 𝑉}
 
@@ -101,7 +101,7 @@ Def. 8 Un grafo 𝐺 = (𝑉, 𝐸) es conexo si tiene una sola componente conex
 ### Coloración
 
 Def. 9 Un coloreo propio de 𝐺 = (𝑉, 𝐸) con 𝑘 colores es una función
-  𝐶 : 𝑉 ↦→ 𝐴 (|𝐴| = 𝑘)
+  𝐶 : 𝑉 ↦ 𝐴 (|𝐴| = 𝑘)
   𝑢𝑣 ∈ 𝐸 ⇒ 𝐶(𝑢) ≠ 𝐶(𝑣).
 
 Def. 10 El número cromático de un grafo 𝐺 = (𝑉, 𝐸) es
@@ -222,7 +222,7 @@ Alg. 2 Greedy para flujos
   4. Regresa a 2.
 - Propiedades:
   - Siempre devuelve un flujo
-  - Su complejidad 𝑂(𝑚^2), hace 𝑂(𝑚) iteraciones y cada iteración es 𝑂(𝑚).
+  - Su complejidad 𝑂(𝑚²), hace 𝑂(𝑚) iteraciones y cada iteración es 𝑂(𝑚).
   - No siempre devuelve flujo maximal.
 
 ### Ford-Fulkerson
@@ -351,7 +351,7 @@ Sean ƒ un flujo maximal
 
 ### Edmonds-Karp
 
-Def.  Un lado es (o se vuelve) crítico en un paso dado de Edmonds-Karp si
+Def. 23 Un lado es (o se vuelve) crítico en un paso dado de Edmonds-Karp si
 es usado para actualizar el flujo y satisface una de estas:
 
 1. se usa en modo forward y se satura
@@ -362,7 +362,7 @@ en el próximo paso;
 si se satura, no puede enviarse más flujo forward;
 si se vacía, no puede enviarse más flujo backward.
 
-Def.  Dados 𝑣, 𝑢 ∈ 𝑉 en una network con flujo ƒ,
+Def. 24 Dados 𝑣, 𝑢 ∈ 𝑉 en una network con flujo ƒ,
 definimos 𝑑_ƒ(𝑣, 𝑢) la distancia entre esos vértices relativa al flujo ƒ
 como sigue:
 
@@ -372,11 +372,11 @@ como sigue:
 
 #### Lema de las Distancias
 
-Def. Sea ƒ𝑘 el flujo obtenido en la iteración 𝑘 de Edmonds-Karp.
+Def. 25 Sea ƒ𝑘 el flujo obtenido en la iteración 𝑘 de Edmonds-Karp.
 
-Def. 𝑑𝑘(𝑥) = 𝑑ƒ𝑘(𝓈, 𝑥), 𝑏𝑘(𝑥) = 𝑑ƒ𝑘(𝑥, 𝓉)
+Def. 26 𝑑𝑘(𝑥) = 𝑑ƒ𝑘(𝓈, 𝑥), 𝑏𝑘(𝑥) = 𝑑ƒ𝑘(𝑥, 𝓉)
 
-Teo. Para todo 𝑥 ∈ 𝑉,
+Teo. 6 Para todo 𝑥 ∈ 𝑉,
 
 1) 𝑑𝑘(𝑥) ≤ 𝑑𝑘+1(𝑥)
 2) 𝑏𝑘(𝑥) ≤ 𝑏𝑘+1(𝑥)
@@ -516,7 +516,7 @@ Concluimos que 𝑏𝑘(𝑥) ≤ 𝑏𝑘+1(𝑥) para todo vértice 𝑥 en ca
 
 #### Complejidad de Edmonds-Karp
 
-Teo.  Edmonds-Karp siempre termina y opera con complejidad 𝑂(𝑛𝑚^2).
+Teo. 7 Edmonds-Karp siempre termina y opera con complejidad 𝑂(𝑛𝑚²).
 
 𝑛 = |𝑉|, 𝑚 = |𝐸|
 
@@ -599,17 +599,17 @@ Cantidad de caminos aumentantes:
   => cantidad de c.a. ≈ 𝑚𝑛/2 = 𝑂(𝑛𝑚)
 
 ∵ cmp(EK) = 𝑂(𝑚) * cantidad de c.a.
-=> cmp(EK) = 𝑂(𝑚)𝑂(𝑛𝑚) = 𝑂(𝑛𝑚^2) ■
+=> cmp(EK) = 𝑂(𝑚)𝑂(𝑛𝑚) = 𝑂(𝑛𝑚²) ■
 
 ### Dinitz
 
-Def. Un network por niveles es un network con 𝑉𝑖 ⊆ 𝑉, 0 ≤ 𝑖 ≤ 𝑟, tales que:
+Def. 27 Un network por niveles es un network con 𝑉𝑖 ⊆ 𝑉, 0 ≤ 𝑖 ≤ 𝑟, tales que:
 
 - 𝑉𝑖 ∩ 𝑉𝑗 = ∅
 - 𝑉 = ∪^𝑟_{𝑖=0} 𝑉𝑖
 - 𝐸 ⊆ ∪^{𝑟−1}_{𝑖=0} (𝑉𝑖 × 𝑉𝑖+1)
 
-Def. Dado un flujo ƒ sobre un network 𝑁 = (𝑉, 𝐸, 𝑐),
+Def. 28 Dado un flujo ƒ sobre un network 𝑁 = (𝑉, 𝐸, 𝑐),
 definimos el network auxiliar (relativo a ƒ) como el network por niveles dado por:
 
 - 𝑟 = 𝑑ƒ(𝓈, 𝓉)
@@ -619,7 +619,7 @@ definimos el network auxiliar (relativo a ƒ) como el network por niveles dado p
 - 𝐸aux = {(𝑥, 𝑦) : ∃𝑖 : 𝑥∈𝑉𝑖, 𝑦∈𝑉𝑖+1 ∧
   ((→𝑥𝑦 ∈ 𝐸 ∧ ƒ(→𝑥𝑦) < 𝑐(→𝑥𝑦)) ∨ (→𝑦𝑥 ∈ 𝐸 ∧ ƒ(→𝑦𝑥) > 0))}
 
-Def. Un flujo en un network 𝑁 = (𝑉, 𝐸, 𝑐) se dice bloqueante si,
+Def. 29 Un flujo en un network 𝑁 = (𝑉, 𝐸, 𝑐) se dice bloqueante si,
 al querer correr greedy a partir de ese flujo, el flujo no puede aumentarse.
 
 #### Complejidad de Dinitz
@@ -731,7 +731,7 @@ while (1) {
 
 #### Distancia en NAs
 
-Teo. La distancia entre 𝓈 y 𝓉 aumenta entre networks auxiliares consecutivos.
+Teo. 8 La distancia entre 𝓈 y 𝓉 aumenta entre networks auxiliares consecutivos.
 
 Es decir, salvo en el último network auxiliar, donde no llegamos a 𝓉 y la
 distancia entre 𝓈 y 𝓉 es infinita, la cantidad de niveles de un network
@@ -823,11 +823,11 @@ y el algoritmo se detenía cuando 𝑔 era bloqueante.
 En Wave, es al revés:  
 el invariante es que 𝑔 sea bloqueante y nos detenemos cuando 𝑔 sea un flujo.
 
-Def. (Operación push) hacer push en un vértice 𝑥,
+Def. 30 (Operación push) hacer push en un vértice 𝑥,
   consiste en empujar cierta cantidad de flujo desde 𝑥
   hacia todos sus vecinos de Γ⁺(𝑥).
 
-Def. (Operación pull) hacer pull en un vértice 𝑥
+Def. 31 (Operación pull) hacer pull en un vértice 𝑥
   consiste en enviar flujo desde todos los vecinos de Γ⁻(𝑥) hacia 𝑥.
 
 ### Funcionamiento mediante "olas"
@@ -986,7 +986,7 @@ return g
 
 #### Complejidad de Wave
 
-Teo. La complejidad de Wave es 𝑂(𝑛³).
+Teo. 9 La complejidad de Wave es 𝑂(𝑛³).
 
 Prueba:
 
@@ -1062,30 +1062,30 @@ la complejidad total es 𝑂(𝑛³). ■
 
 ## Bipartitos y Matchings
 
-Def.  Un grafo 𝐺 = (𝑉, 𝐸) es bipartito si 𝑉 existe una partición de 𝑉
+Def. 32 Un grafo 𝐺 = (𝑉, 𝐸) es bipartito si 𝑉 existe una partición de 𝑉
 en dos conjuntos (𝑉_1, 𝑉_2) tales que (𝑉_1 ∪ 𝑉_2 = 𝑉) y (𝑉_1 ∩ 𝑉_2 = ∅),
 y para toda arista {𝑢, 𝑣} ∈ 𝐸, se cumple que
 𝑢 está en 𝑉_1 sii 𝑣 está en 𝑉_2.
 (∀𝑣1 ∈ 𝑉_1, : Γ(𝑣1) ⊆ 𝑉_2, ∧ ∀𝑣2 ∈ 𝑉_2, : Γ(𝑣2) ⊆ 𝑉_1)
 
-Def.  Sea 𝐺 = (𝑉, 𝐸) un grafo no dirigido.
+Def. 33 Sea 𝐺 = (𝑉, 𝐸) un grafo no dirigido.
 Un matching en 𝐺 es un subgrafo 𝑀 ⊆ 𝐺 tal que 𝑑_𝑀(𝑣) = 1 para todo 𝑣 ∈ 𝑀.
 𝛿(𝑀) = Δ(𝑀) = 1
 
-Def.  Sean 𝐺 = (𝑉, 𝐸) un grafo y 𝑀 ⊆ 𝐺 un matching.
+Def. 34 Sean 𝐺 = (𝑉, 𝐸) un grafo y 𝑀 ⊆ 𝐺 un matching.
 Decimos que 𝑀 es maximal si |𝐸(𝑀)| ≥ |𝐸(𝑀′)| para todo matching 𝑀′ ⊆ 𝐺.
 
-Def. Un matching es perfecto si cubre todos los vértices de 𝐺.
+Def. 35 Un matching es perfecto si cubre todos los vértices de 𝐺.
 En un grafo bipartito con partes 𝑋 e 𝑌,
 para que exista un matching perfecto se necesita |𝑋| = |𝑌|.
 
-Def. Un matching es completo sobre 𝑋 (o de 𝑋 a 𝑌)
+Def. 36 Un matching es completo sobre 𝑋 (o de 𝑋 a 𝑌)
 si cubre todos los vértices de 𝑋; esto requiere |𝑋| ≤ |𝑌|.
 Si |𝑋| = |𝑌|, todo matching completo sobre 𝑋 es perfecto.
 
 ### Reducción a flujo
 
-Def. Sea 𝐺 bipartito con partes 𝑋 e 𝑌.
+Def. 37 Sea 𝐺 bipartito con partes 𝑋 e 𝑌.
 La network asociada 𝑁 se construye agregando
 una fuente 𝓈 y un resumidero 𝓉, y orientando sus lados así:
 
@@ -1094,7 +1094,7 @@ una fuente 𝓈 y un resumidero 𝓉, y orientando sus lados así:
 - 𝑦 → 𝓉 para todo 𝑦 ∈ 𝑌.
 - Todos los lados tienen capacidad 1.
 
-Teo. Si 𝑓 es un flujo entero en 𝑁, los lados 𝑥𝑦 con 𝑓(𝑥 → 𝑦) = 1
+Teo. 10 Si 𝑓 es un flujo entero en 𝑁, los lados 𝑥𝑦 con 𝑓(𝑥 → 𝑦) = 1
 forman un matching y su tamaño es 𝓋(𝑓).
 
 Prueba:
@@ -1105,7 +1105,7 @@ Análogamente, a cada 𝑦 ∈ 𝑌 le puede llegar flujo desde a lo sumo un �
 Entonces los lados con flujo 1 forman un matching.
 Su tamaño es el flujo que sale de 𝓈, es decir, 𝓋(𝑓). ■
 
-Teo. Dado un matching 𝑀, existe un flujo entero 𝑓 en 𝑁 cuyo valor es |𝐸(𝑀)|.
+Teo. 11 Dado un matching 𝑀, existe un flujo entero 𝑓 en 𝑁 cuyo valor es |𝐸(𝑀)|.
 
 Prueba:
 Definimos 𝑓(𝓈 → 𝑥) = 1 si 𝑥 está cubierto por 𝑀;
@@ -1116,7 +1116,7 @@ uno por cada lado 𝑥𝑦 ∈ 𝑀, y su valor es |𝐸(𝑀)|. ■
 
 ∴ los matchings de tamaño máximo se corresponden con los flujos enteros maximales.
 
-Alg. Para hallar un matching de tamaño máximo:
+Alg. 4 Para hallar un matching de tamaño máximo:
 
 1. Construir la network asociada.
 2. Hallar un flujo entero maximal, por ejemplo con Edmonds-Karp o Dinitz.
@@ -1128,7 +1128,7 @@ Aumentar el flujo por uno agrega el lado 𝑥𝑦 al matching.
 
 ### Representación matricial y caminos alternados
 
-Def. La matriz bipartita 𝐴 de un grafo con partes 𝑋 e 𝑌
+Def. 38 La matriz bipartita 𝐴 de un grafo con partes 𝑋 e 𝑌
 tiene una fila por cada vértice de 𝑋 y una columna por cada vértice de 𝑌.
 En un grafo sin pesos, 𝐴ᵢⱼ = 1 si existe el lado y 0 si no.
 La matriz de adyacencia completa, ordenando primero 𝑋 y luego 𝑌,
@@ -1139,7 +1139,7 @@ tiene la forma por bloques:
 En una matriz de costos, la entrada es el costo del lado;
 se puede usar ∞ para indicar que el lado no existe.
 
-Prop. Todo camino aumentante en un grafo bipartito alterna lados
+Prop. 2 Todo camino aumentante en un grafo bipartito alterna lados
 que no están en el matching y lados que sí están:
 𝓈 → 𝑥ᵢ₁ → 𝑦ᵢ₁ ← 𝑥ᵢ₂ → 𝑦ᵢ₂ ← ⋯ ← 𝑥ᵢᵣ → 𝑦ᵢᵣ → 𝓉.
 
@@ -1147,7 +1147,7 @@ Prueba:
 Al invertir el camino se agregan 𝑟 lados y se eliminan 𝑟−1;
 por tanto, el tamaño del matching aumenta exactamente en 1. ■
 
-Alg. Búsqueda matricial de un camino aumentante
+Alg. 5 Búsqueda matricial de un camino aumentante
 
 1. Etiquetar desde 𝓈 todas las filas libres.
 2. Para cada fila etiquetada,
@@ -1160,7 +1160,7 @@ Alg. Búsqueda matricial de un camino aumentante
 
 ### Teorema de Hall
 
-Teo. Sea 𝐺 = (𝑉, 𝐸) bipartito con partes 𝑋 e 𝑌.
+Teo. 12 Sea 𝐺 = (𝑉, 𝐸) bipartito con partes 𝑋 e 𝑌.
 Existe un matching completo de 𝑋 a 𝑌 sii
 todo subconjunto de 𝑋 tiene al menos la misma cantidad de vecino que de vértices.
 ∃matching 𝑀 ⊆ 𝐺 : |𝐸(𝑀)| = |𝑋| <=> |Γ(𝑆)| ≥ |𝑆| ∀𝑆 ⊆ 𝑋
@@ -1226,9 +1226,8 @@ Prueba:
 
 ### Matrimonio de Kőnig
 
-Teo.
-  Sea 𝐺 = (𝑉, 𝐸) grafo regular bipartito (𝜒(𝐺) = 2 y δ(𝐺) = Δ(𝐺) > 0)
-  => 𝐺 tiene matching perfecto.
+Teo. 13 Sea 𝐺 = (𝑉, 𝐸) grafo regular bipartito
+  (𝜒(𝐺) = 2 y δ(𝐺) = Δ(𝐺) > 0) => 𝐺 tiene matching perfecto.
 
 Prueba:
 
@@ -1290,9 +1289,9 @@ otra forma de verlo:
 
 ### Teorema de Kőnig sobre coloreo de lados
 
-Teo. (Vizing) Para todo grafo 𝐺, Δ(𝐺) ≤ χ(𝐺) ≤ Δ(𝐺)+1.
+Teo. 14 (Vizing) Para todo grafo 𝐺, Δ(𝐺) ≤ χ(𝐺) ≤ Δ(𝐺)+1.
 
-Teo. (Kőnig) Si 𝐺 es bipartito, entonces χ(𝐺) = Δ(𝐺).
+Teo. 15 (Kőnig) Si 𝐺 es bipartito, entonces χ(𝐺) = Δ(𝐺).
 
 Prueba:
 
@@ -1310,11 +1309,11 @@ Junto con la cota inferior Δ(𝐺) ≤ χ(𝐺), concluimos la igualdad. ■
 
 ### Matchings pesados
 
-Def. Un matching pesado tiene un peso asociado a cada lado.
+Def. 39 Un matching pesado tiene un peso asociado a cada lado.
 
 #### Minimizar el máximo
 
-Alg. (Gross)
+Alg. 6 (Gross)
 
 1. Ordenar los pesos distintos de los lados.
 2. Elegir un umbral μ y eliminar los lados de peso mayor que μ.
@@ -1327,7 +1326,7 @@ Alg. (Gross)
 Para una matriz 𝑛 × 𝑛 hay a lo sumo 𝑛² pesos distintos y,
 por tanto, 𝑂(log 𝑛) comprobaciones.
 
-Prop. En el peor caso, el grafo es completo y tiene 𝑛² lados.
+Prop. 3 En el peor caso, el grafo es completo y tiene 𝑛² lados.
 Ordenar los pesos cuesta 𝑂(𝑛² log 𝑛).
 Edmonds-Karp encuentra un matching en 𝑂(𝑚𝑛),
 porque cada aumento incrementa el flujo en 1 y el valor está acotado por 𝑛.
@@ -1341,7 +1340,7 @@ Dada una matriz de costos 𝐶 de tamaño 𝑛 × 𝑛,
 buscamos una permutación σ de {1,…,𝑛} que minimice la suma de 𝐶_{𝑖,σ(𝑖)}.
 El algoritmo Húngaro resuelve este problema de matching perfecto de costo mínimo.
 
-Prop. El algoritmo usa las siguientes propiedades obvias:
+Prop. 4 El algoritmo usa las siguientes propiedades obvias:
 
 1. Si todas las entradas son no negativas y hay un matching perfecto de ceros,
   ese matching tiene costo 0 y es óptimo.
@@ -1349,7 +1348,7 @@ Prop. El algoritmo usa las siguientes propiedades obvias:
   todos los matchings perfectos por la misma cantidad;
   por eso no cambia cuál es óptimo.
 
-Alg. (Húngaro)
+Alg. 7 (Húngaro)
 
 1. Restar el mínimo de cada fila a todas las entradas de esa fila.
 2. Restar el mínimo de cada columna a todas las entradas de esa columna.
@@ -1451,7 +1450,7 @@ Prueba:
 
 #### Complejidad del algoritmo Húngaro
 
-Teo. dependiendo de cómo se gestionen las búsquedas de caminos aumentantes y
+Teo. 16 dependiendo de cómo se gestionen las búsquedas de caminos aumentantes y
 las actualizaciones de la matriz de costos,
 el algoritmo presenta tres complejidades:
 
@@ -1499,7 +1498,7 @@ Dejando el costo como:
 
 ##### 𝑂(𝑛⁴): Implementación Estándar {#hungaro-estandar}
 
-Teo. La complejidad del algoritmo "minimizar la suma",
+Teo. 17 La complejidad del algoritmo "minimizar la suma",
 también llamado "algoritmo húngaro",
 tal como fue dado en clase haciéndolo a mano, es 𝑂(𝑛⁴)
 
@@ -1540,7 +1539,7 @@ Sustituyendo en la complejidad total:
 
 ##### 𝑂(𝑛³): Implementación Optimizada {#hungaro-optimizado}
 
-Teo. El algoritmo húngaro se puede codificar con complejidad 𝑂(𝑛³).
+Teo. 18 El algoritmo húngaro se puede codificar con complejidad 𝑂(𝑛³).
 
 Prueba:
 Para pasar de 𝑂(𝑛⁴) a 𝑂(𝑛³),
@@ -1665,7 +1664,7 @@ Por tanto, hay a lo sumo 𝑛 cambios por fase.
   pueden ocultar ceros o generar falsos ceros;
   se necesita una tolerancia numérica para garantizar terminación y corrección.
 
-##### Nota sobre la variante $𝑂(𝑛⁵)$
+##### Nota sobre la variante 𝑂(𝑛⁵)
 
 Si después de cada actualización de la matriz se descartan tanto las etiquetas
 como el matching 𝑀 y se inician las búsquedas desde todas las filas libres,
@@ -1690,124 +1689,232 @@ el algoritmo debe recalcular desde cero un matching máximo en el grafo de ceros
 
 ### 3-color es NP-completo
 
-El problema de determinar si un grafo 𝐺 admite un coloreo propio con 3 colores
-es NP-completo.
+Problema: Dado un grafo 𝐺 = (𝑉, 𝐸),
+decidir si existe una función de coloreo propio 𝐶 : 𝑉 ↦ {0, 1, 2}
+tal que para toda arista {𝑢, 𝑣} ∈ 𝐸, se cumple que 𝐶(𝑢) != 𝐶(𝑣).
+
+Teo. 19 3-color es NP-completo.
 
 Prueba:
 
-Se deben demostrar dos condiciones fundamentales:
+Hay que probar que 3-color ∈ NP y que 3-color ∈ NP-hard
 
-1. **Su pertenencia a la clase NP:**
-  Dada una solución propuesta, se puede verificar en tiempo polinomial.
-2. **Si es NP-Hard:**
-  Todos los problemas en NP pueden reducirse a él en tiempo polinomial
-  (para esto, probaremos $3SAT <=q_P 3COLOR$).
+#### 3-color ∈ NP
 
-entonces
+- Certificado: Dada una instancia 𝐺 = (𝑉, 𝐸) con |𝑉| = 𝑛 y |𝐸| = 𝑚,
+  un certificado es una asignación de colores 𝐶 : 𝑉 → {0, 1, 2},
+  codificada como una lista de 𝑛 valores en {0, 1, 2}.
+- Tamaño del certificado: El tamaño del certificado es 𝑂(𝑛 log 3) = 𝑂(𝑛),
+  el cual está acotado polinomialmente respecto al tamaño de la entrada 𝐺.
+- Algoritmo verificador:
+    1. Se comprueba que a cada vértice 𝑣 ∈ 𝑉 se le haya asignado
+      un color válido dentro del conjunto {0, 1, 2}. Esto toma tiempo 𝑂(𝑛).
+    2. Se recorren todas las aristas {𝑢, 𝑣} ∈ 𝐸 y
+      se verifica que 𝐶(𝑢) ≠ 𝐶(𝑣).
+      Asumiendo acceso en tiempo constante (o logarítmico)
+      al color de cada vértice, verificar las 𝑚 aristas toma tiempo 𝑂(𝑚).
+- Complejidad temporal: El tiempo total de verificación es 𝑂(𝑛 + 𝑚),
+  que es polinomial en el tamaño de la entrada.
+- Por lo tanto, 3-color ∈ NP.
 
-1. 3-COLOR es NP
-    - Una solución propuesta es una asignación de colores $C: V \to \{0, 1, 2\}$
-      para los 𝑛 vértices del grafo.
-    - Se verifica recorriendo todas las aristas $uv ∈ E$ y
-      comprobando que $C(u) !=q C(v)$.
-    - Esta verificación tiene una complejidad de $O(m)$,
-      con 𝑚 = |E|$, lo cual es claramente polinomial.
+#### 3-color es NP-hard
 
-2. 3-COLOR es NP-Hard ($3SAT <=q_P 3COLOR$)
+Se hace con:
 
-Debemos transformar en tiempo polinomial una instancia $B$ de 3SAT
-en un grafo $G$, mostrando que $B$ es satisfacible $\iff$ $G$ es 3-colorable.
+- Reducción Karp de un NP-hard τ a 3-color (τ ≤_P 3-color).
+  - Construimos un grafo 𝐺 en tiempo polinomial tal que:
+    - dada una instancia 𝐵 de τ, 𝐵 es satisfacible sii 𝐺 lo es
 
-Sabemos que $B$ es de la forma $D_1 \land \dots \land D_𝑚 con variables $𝑥_1,
-\dots, x_𝑛, donde cada cláusula es $D_j = l_{j1} \lor l_{j2} \lor l_{j3}$,
-y $l_{jk}$ es una variable o su negación.
+Vamos a ver que 3-SAT ≤ₚ 3-color
 
-**Construcción del Grafo $G$ (Gadgets):**
+Para ello, dada una instancia 𝐵 de 3-SAT
+(una expresión booleana en CNF con exactamente 3 literales en cada disyunción),
+crearemos polinomialmente una instancia 𝐴(𝐵) = 𝐺 de 3-color,
+(un grafo 𝐺 tal que 𝐵 sea satisfacible si y sólo si 𝜒(𝐺) ≤ 3).
 
-- **Vértices $V(G)$:**
-$\{u_1, \dots, u_n, w_1, \dots, w_n\}$ (para las variables) $\cup$
-$\bigcup_{j=1}^m \{a_{j1}, a_{j2}, a_{j3}, e_{j1}, e_{j2}, e_{j3}\}$ (cláusulas)
-$\cup$ $\{CAPI, t\}$ (vértices base).
-- **Aristas $E(G)$:**
-- Triángulos de variables:
-  $\{(u_i, t), (t, w_i), (w_i, u_i)\}$ para $i = 1, \dots, 𝑛.
-- Garras de cláusulas:
-  $\{(a_{j1}, a_{j2}), (a_{j2}, a_{j3}), (a_{j3}, a_{j1})\}$ y
-  $\{(a_{jr}, e_{jr})\}$ para $j = 1, \dots, 𝑚 y $r = 1,2,3$.
-- Conexiones base:
-  $\{(CAPI, e_{jr})\}$ para $j = 1, \dots, 𝑚 y $r = 1,2,3$
-  $\{(CAPI, t)\}$.
-- Conexiones de literales:
-  $\{(e_{jr}, v(l_{jr}))\}$ donde $v(l_{jr}) = u_q$ si el literal es $𝑥_q$,
-  o $v(l_{jr}) = w_q$ si el literal es $!=g x_q$.
+Sea 𝐵 = 𝐷₁ ∧ 𝐷₂ ∧ ⋯ ∧ 𝐷ₘ una fórmula booleana en 3-CNF, instancia de 3-SAT,
+sobre un conjunto de 𝑛 variables 𝑋 = {𝑥₁, …, 𝑥ₙ} y 𝑚 cláusulas,
+donde cada cláusula o disyunción tiene tres literales:
 
-$\chi(G) <=q 3 \implies B$ satisfacible
+𝐷ⱼ = (ℓⱼ₁ ∨ ℓⱼ₂ ∨ ℓⱼ₃) para 1 ≤ 𝑗 ≤ 𝑚
 
-- Como en $G$ hay triángulos, necesitamos al menos 3 colores: $\chi(G) = 3$.
-- Sea $C$ un coloreo propio de $G$ con colores $\{T, F, Z\}$.
-- Como $(CAPI, t)$ es un lado, podemos asumir sin pérdida de generalidad que
-  $C(CAPI) = T$ y $C(t) = F$.
-- Definimos el vector de asignación $\vec{b}$ para $B$:
-- $b_i = 1$ si $C(u_i) = C(CAPI) = T$
-- $b_i = 0$ en caso contrario (es decir, $C(u_i) = Z$)
+con 2𝑛 literales ℓⱼᵣ ∈ {𝑥ᵢ, ¬𝑥ᵢ} para algún 𝑖 ∈ {1, …, 𝑛} y 𝑟 ∈ {1, 2, 3}.
 
-- Para probar que $B(\vec{b}) = 1$, hay que ver que
-  $\forall j, \exists r : l_{jr}(\vec{b}) = 1$.
-- Sea $j ∈ \{1, \dots, m\}$. Como los $a_{jr}$ forman un triángulo,
-  uno de ellos debe tener el color de $t$.
-  Es decir, $\exists r : C(a_{jr}) = C(t) = F$.
-- Como $e_{jr}a_{jr} ∈ E(G) \implies C(e_{jr}) !=q C(a_{jr}) = F$.
-- Como $e_{jr}(CAPI) ∈ E(G) \implies C(e_{jr}) !=q C(CAPI) = T$.
-- Por lo tanto, obligatoriamente **$C(e_{jr}) = Z$**.
-- Como $e_{jr}v(l_{jr}) ∈ E(G) \implies C(v(l_{jr})) !=q C(e_{jr}) = Z$.
-- Como $tv(l_{jr}) ∈ E(G) \implies C(v(l_{jr})) !=q C(t) = F$.
-- Por lo tanto, obligatoriamente **$C(v(l_{jr})) = T$** (el color de CAPI).
-- Al tener el vértice el color de CAPI,
-  esto implica por nuestra definición que el literal es verdadero:
-  $l_{jr}(\vec{b}) = 1$.
-- Como esto ocurre para toda cláusula $j$, $B$ es satisfacible $\blacksquare$
+Construimos a partir de 𝐵 un grafo 𝐺 = (𝑉, 𝐸) dando sus vértices y sus lados:
 
-$B$ satisfacible $\implies \chi(G) <=q 3$
+- Vértices:
+  - Vértices especiales: 𝑠 y 𝑡.
+  - Para cada variable 𝑥ᵢ: 𝑣ₓᵢ y 𝑣ₓ̅ᵢ (2𝑛 vértices 𝑣ₗ).
+  - Para cada clausula 𝐷ⱼ: 𝑒₁ⱼ, 𝑒₂ⱼ, 𝑒₃ⱼ, 𝑎₁ⱼ, 𝑎₂ⱼ, 𝑎₃ⱼ (6𝑚 vértices)
+    - {𝑒ₖⱼ} ∪ {𝑎ₖⱼ}; ₖ₌₁,₂,₃ ⱼ₌₁,…,ₘ
+- Lados:  
+  construyen dos estructuras disjuntas, más algunos lados extras que las unen
+  - Abanico de triángulos (comparten el vértice 𝑡)
+    - 2𝑛 lados 𝑡𝑣ₗ
+      uno por cada literal ℓ.
+    - 𝑛 lados 𝑣ₓ𝑣ₓ̅
+      uno por variable 𝑥, para cada una tenemos un triángulo 𝑡, 𝑣ₓ, 𝑣ₓ̅.
+  - Garras (una por cláusula)
+    - 3𝑚 lados 𝑎₁ⱼ𝑎₂ⱼ, 𝑎₁ⱼ𝑎₃ⱼ, 𝑎₃ⱼ𝑎₂ⱼ (𝑗 = 1, 2, …, 𝑚)  
+        Para cada 𝑗 tenemos un triángulo con los vértices 𝑎₁ⱼ, 𝑎₂ⱼ, 𝑎₃ⱼ
+    - 3𝑚 lados 𝑒ₖⱼ𝑎ₖⱼ (𝑘 = 1, 2, 3; 𝑗 = 1, 2, …, 𝑚)  
+        los 𝑒 son como "uñas" que salen de los 𝑎.
+        Para cada 𝑗, los 𝑎 y los 𝑒 forman una especie de "garra".
+  - Uniones
+    - lado 𝑠𝑡
+    - 3𝑚 lados 𝑠𝑒ₖⱼ (𝑘 = 1, 2, 3; 𝑗 = 1, 2, …, 𝑚)
+    - 3𝑚 lados 𝑒ₖⱼ𝑣ₗₖ (𝑘 = 1, 2, 3; 𝑗 = 1, 2, …, 𝑚)
+        𝑣ₗₖⱼ es el vértice del literal que ocupa la posición 𝑘 en 𝐷ⱼ.
 
-Supongamos que $B$ es satisfacible por una asignación de verdad $\vec{b}$.
-Construiremos un 3-coloreo válido para $G$ usando los colores $\{T, F, Z\}$.
+La construcción tiene tamaño polinomial:
 
-1. **Vértices Base:** Asignamos $C(CAPI) = T$ y $C(t) = F$.
-2. **Vértices de Variables ($u_i, w_i$):**
-    - Si $b_i = 1$, asignamos $C(u_i) = T$ y $C(w_i) = Z$.
-    - Si $b_i = 0$, asignamos $C(u_i) = Z$ y $C(w_i) = T$.
-    - (Esto es válido porque forman un triángulo con $t=F$ y nunca comparten color).
+- vertices:
+  - listados siguiendo los nombres de las variables y el número de las cláusulas,
+    en total son 2 + 2𝑛 + 6𝑚
+- lados:
+  - siguiendo las variables y los literales de cada cláusula,
+    son 1 + 3𝑛 + 12𝑚 lados
+  - se especifica dónde va cada uno de fotma simple
 
-3. **Vértices de Cláusulas ($a_{jr}, e_{jr}$):**
-    - Como $\vec{b}$ satisface $B$, en cada cláusula $j$ existe al menos un
-      literal verdadero. Elegimos uno y lo llamamos $r$.
-    - Dado que el literal $r$ es verdadero,
-      sabemos por el paso anterior que su vértice asociado
-      tiene color $T$ ($C(v(l_{jr})) = T$).
-    - **Para el literal verdadero ($r$):**
-    - Coloreamos su brazo: $C(e_{jr}) = Z$.
-      (Válido porque se conecta a CAPI ($T$) y a $v(l_{jr})$ ($T$)).
-    - Coloreamos su vértice de garra: $C(a_{jr}) = F$.
-      (Válido porque se conecta a $e_{jr}$ ($Z$)).
+##### Mostramos que 𝐵 es satisfacible sii 𝐺 es 3-colorable
 
-- **Para los otros dos literales falsos (llamémoslos $p$ y $q$):**
-- Coloreamos sus brazos: $C(e_{jp}) = C(e_{jq}) = F$.
-  (Válido porque se conectan a CAPI ($T$) y a sus respectivos vértices $v$ que,
-  como son literales falsos o verdaderos remanentes,
-  tienen color $Z$ o $T$. Ninguno es $F$).
-- Coloreamos sus vértices de garra: $C(a_{jp}) = T$ y $C(a_{jq}) = Z$.
+Como 𝐺 tiene triángulos, entonces 𝜒(𝐺) ≥ 3. Así que 𝜒(𝐺) ≤ 3 sii 𝜒(𝐺) = 3.
 
-- (Esto es válido porque el triángulo interno de la garra
-  $a_{jr}, a_{jp}, a_{jq}$ queda coloreado perfectamente con
-  los tres colores distintos: $F, T, Z$).
+Entonces lo que hay que probar es que: 𝐵 es satisfacible ⇔ 𝜒(𝐺) = 3
 
-Como pudimos asignar colores válidos a todos los vértices del grafo $G$ sin que
-ninguna arista conecte dos vértices del mismo color,
-concluimos que $G$ es 3-colorable ($\chi(G) <=q 3$) $\blacksquare$
+Distingamos entre variables y asignamientos de valores a las variables.
+Un asignamiento de valores, es darle valor 1 o 0 a cada variable.
+Por lo tanto, un asignamiento de valores es un vector de bits en {0, 1}ⁿ,
+así que lo denotaremos por 𝑏⃗.
+
+- 𝑥(𝑏⃗) es el valor que asume la variable 𝑥 en ese asignamiento.
+  Por ejemplo, si 𝑛 = 4, 𝑥₂(1, 0, 1, 1) = 0, pero 𝑥₄(1, 0, 1, 1) = 1.
+- ℓ(𝑏⃗) el valor que asume el literal ℓ.
+  Por ejemplo: 𝑥̅₃(1, 0, 1, 1) = 0, 𝑥₃(1, 0, 1, 1) = 1
+- 𝐷ⱼ(𝑏⃗) es el valor que asume toda la disyunción
+- 𝐵(𝑏⃗) el valor que asume toda la expresión booleana.
+
+1. (⇒) 𝐵 satisfacible ⇒ 𝜒(𝐺) = 3
+
+    Debemos dar un coloreo propio de 𝐺 con 3 colores,
+    debemos colorear todos los vértices de 𝐺, uno por uno.
+
+    Hay un asignamiento de valores a las variables de 𝐵 que la vuelve verdadera.
+    Es decir, existe un 𝑏⃗ ∈ {0, 1}ⁿ tal que 𝐵(𝑏⃗) = 1.
+
+    Usaremos los colores {0, 1, 2}.
+    Al ir coloreando los vértices, iremos chequeando que el coloreo sea propio;
+    es decir, que en cada lado donde los dos vértices ya hayan sido coloreados,
+    los extremos tengan colores distintos.
+    Al chequearlo, diremos que el lado "no crea problemas"
+
+    1. Vértices 𝑣ₗ:  
+        coloreamos 𝑐(𝑣ₗ) = ℓ(𝑏⃗)  
+        Ahora 𝑣ₓ𝑣ₓ̅ forman lado, así que tenemos que chequearlos:  
+          𝑐(𝑣ₓ̅) = 𝑥̅(𝑏⃗) = 1 − 𝑥(𝑏⃗) ≠ 𝑥(𝑏⃗) = 𝑐(𝑣ₓ)  
+          𝑣ₓ𝑣ₓ̅ no crea problemas.  
+
+    2. Vértices 𝑠 y 𝑡:  
+        𝑐(𝑠) = 1 y 𝑐(𝑡) = 2  
+
+        - Como 𝑐(𝑠) ≠ 𝑐(𝑡), entonces 𝑠𝑡 no crea problemas.
+        - Como 𝑐(𝑡) = 2 y 𝑐(𝑣ₗ) ∈ {0, 1}, entonces 𝑡𝑣ₗ no crea problemas.
+
+    3. Las garras (vértices 𝑎 y 𝑒):  
+        Como 𝐵(𝑏⃗) = 1 y 𝐵 = 𝐷₁ ∧ … ∧ 𝐷ₘ, => 𝐷ⱼ(𝑏⃗) = 1 para todo 𝑗.  
+        Como 𝐷ⱼ = ℓ₁ⱼ ∨ ℓ₂ⱼ ∨ ℓ₃ⱼ,
+          => para todo 𝑗 existe al menos un 𝑘 tal que:  
+            ℓₖⱼ(𝑏⃗) = 1       (‡)  
+        Si hay más de un 𝑘 para un 𝑗, elegimos uno solo,
+        por ejemplo el primero.  
+
+        - Coloreo de los 𝑎ᵣⱼ:  
+            Para cada 𝑗:
+              𝑐(𝑎ₖⱼ) = 2
+            Para los 𝑎ᵣⱼ con 𝑟 ≠ 𝑘 (los otros 2), uno con 1 y otro con 0.
+            => el triángulo formado por los 𝑎ᵣⱼ
+              tiene los tres vértices de distinto color,
+              por lo tanto no crea problemas.
+        - Coloreo de los 𝑒ᵣⱼ:
+          Están unidos con 𝑠, algunos 𝑣ₗ y los 𝑎.
+          Coloreamos, para cada 𝑗:
+            𝑐(𝑒ᵣⱼ) = 2 para los dos 𝑟 ≠ 𝑘ⱼ
+            𝑐(𝑒ₖⱼ) = 0
+          - Para 𝑟 ≠ 𝑘 tenemos 𝑐(𝑒ᵣⱼ) = 2 y 𝑐(𝑎ᵣⱼ) ∈ {0, 1},
+            => 𝑒ᵣⱼ𝑎ᵣⱼ no crea problemas para esos 𝑟.
+          - Como 𝑐(𝑒ₖⱼ) = 0 y 𝑐(𝑎ₖⱼ) = 2 => 𝑒ₖⱼ𝑎ₖⱼ no crea problemas.
+          => Las "garras" están coloreadas de forma tal de no tener problemas internos.
+    4. Lados que conectan las garras con el resto del grafo:
+        - Veamos 𝑠, está conectado con todos los 𝑒:
+            el lado 𝑠𝑒ᵢⱼ no crea problemas pues 𝑐(𝑠) = 1 y 𝑐(𝑒ᵢⱼ) ∈ {2, 0}.
+        - Sólo nos queda ver los lados 𝑒ᵣⱼ𝑣ₗᵣⱼ:
+          - Para 𝑟 ≠ 𝑘:  
+            - 𝑐(𝑒ᵣⱼ) = 2 y 𝑐(𝑣ₗᵣⱼ) ∈ {0, 1} => 𝑒ᵣⱼ𝑣ₗᵣⱼ no crea problemas.
+          - Para 𝑟 = 𝑘:  
+            - 𝑐(𝑣ₗₖⱼ) = ℓₖⱼ(𝑏⃗) = 1 por (‡).
+            - Como 𝑐(𝑒ₖⱼ) = 0 y 𝑐(𝑣ₗₖⱼ) = 1 => 𝑒ₖⱼ𝑣ₗₖⱼ no crea problemas.
+
+    lo pudimos colorear y chequear => 𝐵 satisfacible ⇒ 𝜒(𝐺) = 3.
+
+2. (⇐) 𝜒(𝐺) = 3 ⇒ 𝐵 satisfacible
+
+    Sup. existe un coloreo propio 𝑐 de 𝐺 con tres colores.
+    A partir de 𝑐 debemos definir un 𝑏⃗ ∈ {0, 1}ⁿ tal que 𝐵(𝑏⃗) = 1.
+
+    Definimos 𝑏⃗ usando el coloreo 𝑐 de la siguiente forma,
+    con la notación de corchetes de Iverson [·]:
+      𝑏ᵢ = [𝑐(𝑣ₓᵢ) = 𝑐(𝑠)]
+    Es decir, 𝑏ᵢ = 1 si 𝑐(𝑣ₓᵢ) = 𝑐(𝑠), y 𝑏ᵢ = 0 si 𝑐(𝑣ₓᵢ) ≠ 𝑐(𝑠).
+
+    Lema auxiliar: Sea ℓ un literal con 𝑐(𝑣ₗ) = 𝑐(𝑠) => ℓ(𝑏⃗) = 1.
+
+    - Si ℓ es una variable:
+      ∃𝑖 con ℓ = 𝑥ᵢ.
+        Entonces decir 𝑐(𝑣ₗ) = 𝑐(𝑠) es lo mismo que decir 𝑐(𝑣ₓᵢ) = 𝑐(𝑠).
+        Por la definición de 𝑏⃗, esto implica que 𝑏ᵢ = 1,
+        con lo que ℓ(𝑏⃗) = 𝑥ᵢ(𝑏⃗) = 𝑏ᵢ = 1.
+    - Si ℓ es negación de una variable:
+      ∃𝑖 con ℓ = 𝑥̅ᵢ.
+        1. Entonces decir 𝑐(𝑣ₗ) = 𝑐(𝑠) es lo mismo que 𝑐(𝑣ₓ̅ᵢ) = 𝑐(𝑠).
+        2. Como 𝑣ₓᵢ𝑣ₓ̅ᵢ ∈ 𝐸, entonces 𝑐(𝑣ₓᵢ) ≠ 𝑐(𝑣ₓ̅ᵢ).
+        3. Juntando [1] y [2] concluimos que 𝑐(𝑣ₓᵢ) ≠ 𝑐(𝑠).
+        4. El punto [3] implica que 𝑏ᵢ = 0.
+        5. Entonces ℓ(𝑏⃗) = 𝑥̅ᵢ(𝑏⃗) = 1 − 𝑥ᵢ(𝑏⃗) = 1 − 𝑏ᵢ = 1 − 0 = 1.
+    - En cualquiera de los casos hemos probado que:
+      (𝑣ₗ) = 𝑐(𝑠) ⇒ ℓ(𝑏⃗) = 1
+
+    Ahora, sea 𝑗 ∈ {1, 2, …, 𝑚}.
+    Como los 𝑎ₖⱼ forman un triángulo y 𝑐 colorea 𝐺 con tres colores,
+    entonces los tres colores deben estar representados en ese triángulo.
+    En particular, existe un 𝑞 tal que: 𝑐(𝑎_{𝑞𝑗}) = 𝑐(𝑡)
+
+    Analicemos el color posible del 𝑒_{𝑞𝑗} asociado a 𝑎_{𝑞𝑗}:
+
+    1. 𝑒_{𝑞𝑗}𝑎_{𝑞𝑗} ∈ 𝐸 ⇒ 𝑐(𝑒_{𝑞𝑗}) ≠ 𝑐(𝑎_{𝑞𝑗}) = 𝑐(𝑡).
+    2. 𝑒_{𝑞𝑗}𝑠 ∈ 𝐸 ⇒ 𝑐(𝑒_{𝑞𝑗}) ≠ 𝑐(𝑠).
+
+    => 𝑒_{𝑞𝑗} tiene el tercer color,
+    diferente a 𝑠 y 𝑡 (𝑠𝑡 ∈ 𝐸 => 𝑐(𝑠) ≠ 𝑐(𝑡)).
+
+    Ahora analicemos el vértice 𝑣ₗ_{𝑞𝑗}:
+
+    1. 𝑣ₗ_{𝑞𝑗}𝑒_{𝑞𝑗} ∈ 𝐸 ⇒ 𝑐(𝑣ₗ_{𝑞𝑗}) ≠ 𝑐(𝑒_{𝑞𝑗}).
+    2. 𝑣ₗ_{𝑞𝑗}𝑡 ∈ 𝐸 ⇒ 𝑐(𝑣ₗ_{𝑞𝑗}) ≠ 𝑐(𝑡).
+
+    Como 𝑒_{𝑞𝑗} tiene el tercer color => 𝑣ₗ_{𝑞𝑗} tiene el color de 𝑠:
+      𝑐(𝑣ₗ_{𝑞𝑗}) = 𝑐(𝑠)
+    pues sólo hay 3 colores disponibles.
+
+    Probamos antes que eso implica que ℓ_{𝑞𝑗}(𝑏⃗) = 1.
+    Como 𝐷ⱼ = ℓ₁ⱼ ∨ ℓ₂ⱼ ∨ ℓ₃ⱼ => ℓ_{𝑞𝑗}(𝑏⃗) = 1 implica que 𝐷ⱼ(𝑏⃗) = 1.
+
+    Como 𝑗 era cualquiera en {1, 2, …, 𝑚} => 𝐷ⱼ(𝑏⃗) = 1 para todo 𝑗.
+    Como 𝐵 = 𝐷₁ ∧ … ∧ 𝐷ₘ, lo anterior implica que 𝐵(𝑏⃗) = 1,
+    así que 𝐵 es satisfacible y hemos concluido la prueba.■
 
 ### Matrimonio 3D
 
-Teo. Matrimonio 3D es NP-completo.
+Teo. 20 Matrimonio 3D es NP-completo.
 
 Prueba:
 
@@ -1886,22 +1993,22 @@ cada cláusula tiene un literal verdadero y 𝐵(𝐛) = 1. ■
 
 ### Corrección de errores
 
-Def. La distancia de Hamming entre dos palabras 𝛼, 𝛾 ∈ {0, 1}∗
+Def. 40 La distancia de Hamming entre dos palabras 𝛼, 𝛾 ∈ {0, 1}∗
 es 𝑑𝐻 = #{𝑖 : 𝛼𝑖 ≠ 𝛾𝑖 }.
 
-Def. El disco de radios alrededor de 𝛼 ∈ {0, 1}^𝑛
+Def. 41 El disco de radios alrededor de 𝛼 ∈ {0, 1}^𝑛
 es 𝐷_𝑟(𝛼) = {𝛾 ∈ {0, 1}^𝑛 : 𝑑𝐻 (𝛼, 𝛾) ≤ 𝑟}
 
-Def. Un código 𝐶 ⊆ {0, 1}^𝑛 detecta (hasta) 𝑟 errores si
+Def. 42 Un código 𝐶 ⊆ {0, 1}^𝑛 detecta (hasta) 𝑟 errores si
 ∀𝛼 ∈ 𝐶 : 𝐷𝑟 (𝛼) ∩ 𝐶 = {𝛼}
 
-Def. Un código 𝐶 ⊆ {0, 1}^𝑛 corrige hasta 𝑡 errores si
+Def. 43 Un código 𝐶 ⊆ {0, 1}^𝑛 corrige hasta 𝑡 errores si
 ∀𝛼, 𝛾 ∈ 𝐶 : 𝛼 ≠ 𝛾 : 𝐷𝑡(𝛼) ∩ 𝐷𝑡(𝛾) = ∅
 
-Def. Dado 𝐶 ⊆ {0, 1}^𝑛, definimos
+Def. 44 Dado 𝐶 ⊆ {0, 1}^𝑛, definimos
 𝛿(𝐶) = min{𝑑𝐻 (𝛼, 𝛾) : 𝛼, 𝛾 ∈ 𝐶 ∧ 𝛼 ≠ 𝛾}
 
-Teo. Sea 𝐶 ⊆ {0, 1}^𝑛 y 𝛿 = 𝛿(𝐶). Entonces (
+Teo. 21 Sea 𝐶 ⊆ {0, 1}^𝑛 y 𝛿 = 𝛿(𝐶). Entonces (
 
 1) 𝐶 detecta 𝛿 − 1 errores, pero no detecta 𝛿;
 2) Si 𝑡 = floor((𝛿−1)/2), entonces 𝐶 corrige 𝑡 errores pero no 𝑡 + 1.
@@ -1956,7 +2063,7 @@ veamos cuanto vale |𝑆𝑟(𝑣)|:
 
 ### Teorema de la Distancia Mínima y la Matriz de Chequeo
 
-Teo. Sea 𝐶 ≠ {0} un código lineal con matriz de chequeo 𝐻.
+Teo. 22 Sea 𝐶 ≠ {0} un código lineal con matriz de chequeo 𝐻.
   Entonces 𝛿(𝐶) es el mínimo número de columnas LD de 𝐻
 
 Prueba:
@@ -1998,7 +2105,7 @@ Sea 𝐶 cíclico y 𝑔(𝑥) su polinomio generador. Entonces
 1. 𝐶 = {𝑝(𝑥) : 𝑔𝑟(𝑝(𝑥)) < 𝑛 ∧ 𝑔(𝑥) | 𝑝(𝑥)};
   es decir, los códigos son los múltiplos de 𝑔(𝑥) con grado < 𝑛.
 2. 𝐶 = {𝑔(𝑥) ◦ 𝑣(𝑥) : 𝑣 es un polinomio arbitrario}
-    - $C = {v(x) ⊙ g(x) : v es un polinomio cualquiera}$
+    - 𝐶 = {𝑣(𝑥) ⊙ 𝑔(𝑥) : 𝑣 es un polinomio cualquiera}
 3. 𝑔𝑟(𝑔(𝑥)) = 𝑛 − 𝑘 con 𝑘 = dim𝐶
 4. 𝑔(𝑥) | 1 + 𝑥^𝑛
 5. Si 𝑔(𝑥) = 𝑔0 + 𝑔1𝑥 + … , entonces 𝑔0 = 1
