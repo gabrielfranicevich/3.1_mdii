@@ -1,0 +1,1 @@
+rtk pandoc final/scripts/teórico.md --from markdown --to pdf --pdf-engine=xelatex --lua-filter=final/scripts/teorico-latex.lua --include-in-header=final/scripts/teorico-latex-header.tex -V geometry:margin=0.7in -V mainfont='DejaVu Sans' -V sansfont='DejaVu Sans' -V monofont='DejaVu Sans Mono' -V mathfont='Latin Modern Math' -V lang=es -o final/teórico.pdf

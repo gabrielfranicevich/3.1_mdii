@@ -1914,78 +1914,142 @@ así que lo denotaremos por 𝑏⃗.
 
 ### Matrimonio 3D
 
-Teo. 20 Matrimonio 3D es NP-completo.
+Def. Un hipergrafo es un par (𝑉, 𝐸), donde 𝑉 es un conjunto de vértices y
+𝐸 ⊆ 𝒫(𝑉) es una familia de subconjuntos de 𝑉, llamados lados.
+
+Def. Un 𝑟-hipergrafo es un par (𝑉, 𝐸) donde cada lado tiene cardinalidad 𝑟;
+es decir, 𝐸 ⊆ {𝐴 ⊆ 𝑉 : |𝐴| = 𝑟}. Un grafo es un 2-hipergrafo.
+
+Def. Un 𝑟-hipergrafo es 𝑘-partito si 𝑉 se puede dividir en 𝑘 partes disjuntas
+de forma que cada lado contiene a lo sumo un vértice de cada parte.
+
+Def. Un 3-hipergrafo es tripartito si existen conjuntos 𝑋₁, 𝑋₂, 𝑋₃,
+disjuntos dos a dos, tales que 𝑉 = 𝑋₁ ∪ 𝑋₂ ∪ 𝑋₃ y todo lado es de la forma
+{𝑥₁, 𝑥₂, 𝑥₃}, con 𝑥ᵢ ∈ 𝑋ᵢ para 𝑖 = 1, 2, 3.
+
+Def. Un matching en un hipergrafo es una familia de lados disjuntos dos a dos.
+Un matching cubre todos los vértices si cada vértice pertenece a uno de sus
+lados; al ser disjuntos, ese lado es único.
+
+Problema (Matrimonio 3D): dado un 3-hipergrafo tripartito con partes 𝑋₁, 𝑋₂,
+𝑋₃ de igual cardinalidad, ¿existe un matching que cubra todos los vértices?
+
+#### Matrimonio 3D es NP-completo
+
+Teo. Matrimonio 3D es NP-completo.
 
 Prueba:
 
-Matrimonio 3D pertenece a NP: dado un matching,
-se verifica en tiempo polinomial que sus ternas son disjuntas y
-cubren todos los vértices.
-Para probar que es NP-hard, reducimos 3-SAT a Matrimonio 3D.
+1. Matrimonio 3D ∈ NP
+    - Dado un matching, se verifica en tiempo polinomial que sus ternas son
+      disjuntas y cubren todos los vértices.
+2. Matrimonio 3D es NP-hard
+    - Reducimos 3-SAT a Matrimonio 3D.
 
-Sea 𝐵 = 𝐷₁ ∧ ⋯ ∧ 𝐷ₘ una instancia de 3-SAT, con variables 𝑥₁,…,𝑥ₙ y
-cláusulas 𝐷ⱼ = ℓⱼ₁ ∨ ℓⱼ₂ ∨ ℓⱼ₃.
-Construimos un 3-hipergrafo 𝐻 con tres partes disjuntas 𝑋, 𝑌 y 𝑍,
-cada una de tamaño 2𝑛𝑚:
+Sea 𝐵 = 𝐷₁ ∧ ⋯ ∧ 𝐷ₘ una instancia de 3-SAT con variables 𝑥₁,…,𝑥ₙ y
+cláusulas 𝐷ⱼ = ℓⱼ₁ ∨ ℓⱼ₂ ∨ ℓⱼ₃. Para 𝑡 ∈ {1,2,3,4}, definimos
+𝐴ₜ = {𝑎ᵢⱼᵗ : 𝑖 ∈ [𝑛], 𝑗 ∈ [𝑚]}, donde [𝑞] = {1,…,𝑞}.
+Para 𝑡 ∈ {1,2}, definimos además
+𝐒ₜ = {𝑠ⱼᵗ : 𝑗 ∈ [𝑚]} y 𝐆ₜ = {𝑔ₖᵗ : 𝑘 ∈ [𝑚(𝑛−1)]}.
 
-X = {𝑎ᵢⱼ : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚} ∪ {𝑠ⱼ : 1 ≤ 𝑗 ≤ 𝑚} ∪ {𝑔ₖ : 1 ≤ 𝑘 ≤ 𝑚(𝑛−1)}
+Construimos un 3-hipergrafo tripartito 𝐻 = (𝑉, 𝐸), con
 
-Y = {𝑏ᵢⱼ : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚} ∪ {𝑡ⱼ : 1 ≤ 𝑗 ≤ 𝑚} ∪ {ℎₖ : 1 ≤ 𝑘 ≤ 𝑚(𝑛−1)}
+- 𝑉 = 𝐴₁ ∪ 𝐴₂ ∪ 𝐴₃ ∪ 𝐴₄ ∪ 𝐒₁ ∪ 𝐒₂ ∪ 𝐆₁ ∪ 𝐆₂;
+- partes 𝑋ₜ = 𝐴ₜ ∪ 𝐒ₜ ∪ 𝐆ₜ para 𝑡 ∈ {1,2}, y 𝑋₃ = 𝐴₃ ∪ 𝐴₄.
 
-Z = {𝑢ᵢⱼ : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚} ∪ {𝑤ᵢⱼ : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚}
+Cada parte tiene tamaño 2𝑛𝑚. Para abreviar, escribimos 𝑎𝑏𝑐 por la terna
+{𝑎, 𝑏, 𝑐}.  
+Definimos 𝐸 = 𝐸₀ ∪ 𝐸₁ ∪ 𝐸₂ ∪ 𝐸₃:
 
-donde 𝑖 ∈ {1,…,𝑛}, 𝑗 ∈ {1,…,𝑚} y 𝑘 ∈ {1,…,𝑚(𝑛−1)}. Definimos las ternas:
+- 𝐸₀ = {𝑎ᵢⱼ¹𝑎ᵢⱼ²𝑎ᵢⱼ³ : 𝑖 ∈ [𝑛], 𝑗 ∈ [𝑚]};
+- 𝐸₁ = {𝑎ᵢⱼ¹𝑎ᵢ,ⱼ₊₁²𝑎ᵢⱼ⁴ : 𝑖 ∈ [𝑛], 𝑗 ∈ [𝑚]},  
+  tomando 𝑗+1 = 1 cuando 𝑗 = 𝑚;
+- 𝐸₂ = {𝑔ₖ¹𝑔ₖ²𝑧 : 𝑧 ∈ 𝑋₃, 𝑘 ∈ [𝑚(𝑛−1)]};
+- para cada literal ℓⱼᵣ, definimos:
+  - 𝑣ⱼᵣ = 𝑎ᵢⱼ³ si ℓⱼᵣ = 𝑥ᵢ,
+  - 𝑣ⱼᵣ = 𝑎ᵢⱼ⁴ si ℓⱼᵣ = ¬𝑥ᵢ
 
-E₀ = {{𝑎ᵢⱼ, 𝑏ᵢⱼ, 𝑢ᵢⱼ} : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚}
+luego 𝐸₃ = {𝑠ⱼ¹𝑠ⱼ²𝑣ⱼᵣ : 𝑗 ∈ [𝑚], 𝑟 ∈ [3]}.
 
-E₁ = {{𝑎ᵢ,ⱼ₊₁, 𝑏ᵢⱼ, 𝑤ᵢⱼ} : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚}
+La construcción tiene tamaño polinomial.  
+Mostramos que 𝐻 tiene un matching perfecto sii 𝐵 es satisfacible.
 
-E₂ = {{𝑔ₖ, ℎₖ, 𝑧} : 𝑧 ∈ Z, 1 ≤ 𝑘 ≤ 𝑚(𝑛−1)}
+##### (⇒) 𝐻 tiene un matching perfecto ⇒ 𝐵 es satisfacible
 
-En 𝐸₁ se toma 𝑗+1=1 cuando 𝑗=𝑚. A cada literal ℓⱼᵣ le asociamos
+Sea 𝑀 un matching perfecto de 𝐻.  
+Para cada 𝑖, los vértices 𝑎ᵢⱼ¹ y 𝑎ᵢⱼ² solo pertenecen a ternas de 𝐸₀ o 𝐸₁.
+Si para algún 𝑗, 𝑎ᵢⱼ¹ queda cubierto por una terna de 𝐸₀,  
+entonces es la terna 𝑎ᵢⱼ¹𝑎ᵢⱼ²𝑎ᵢⱼ³.  
+Por disjunción, la terna de 𝐸₁ que contiene 𝑎ᵢⱼ¹ no puede estar en 𝑀.  
+Para cubrir 𝑎ᵢ,ⱼ₊₁², debe estar en 𝑀 la terna de 𝐸₀ que lo contiene.  
+Repitiendo el argumento cíclicamente,
+todas las ternas correspondientes a esa variable pertenecen a 𝐸₀.  
+Análogamente, si 𝑎ᵢⱼ¹ está cubierto por una terna de 𝐸₁,
+la cobertura fuerza las ternas de 𝐸₁ para todos los índices 𝑗.
 
-𝑣ⱼᵣ = 𝑢ᵢⱼ si ℓⱼᵣ = 𝑥ᵢ; 𝑣ⱼᵣ = 𝑤ᵢⱼ si ℓⱼᵣ = ¬𝑥ᵢ.
+Así, para cada 𝑖 se da exactamente uno de estos casos:
 
-E₃ = {{𝑠ⱼ, 𝑡ⱼ, 𝑣ⱼᵣ} : 1 ≤ 𝑗 ≤ 𝑚, 1 ≤ 𝑟 ≤ 3}.
+- todas las ternas asociadas a 𝑖 se toman de 𝐸₀
+- todas se toman de 𝐸₁.
 
-La construcción tiene tamaño polinomial.
-Mostramos que 𝐵 es satisfacible sii 𝐻 tiene un matching perfecto.
+Definimos 𝑏ᵢ = 0 en el primer caso y 𝑏ᵢ = 1 en el segundo;
+esto determina 𝐛 ∈ {0,1}ⁿ.
 
-**(⇒)** Sea 𝐛 = (𝑏₁,…,𝑏ₙ) una asignación que satisface 𝐵.
-Tomamos en 𝐹₀ las ternas {𝑎ᵢⱼ, 𝑏ᵢⱼ, 𝑢ᵢⱼ} para las variables con 𝑏ᵢ = 0,
-y en 𝐹₁ las ternas {𝑎ᵢ,ⱼ₊₁, 𝑏ᵢⱼ, 𝑤ᵢⱼ} para las variables con 𝑏ᵢ = 1.
-Estas ternas son disjuntas. Para cada cláusula 𝐷ⱼ elegimos un literal verdadero
-ℓⱼᵣⱼ y agregamos {𝑠ⱼ, 𝑡ⱼ, 𝑣ⱼᵣⱼ} a 𝐹₃.
-Estas ternas tampoco intersectan 𝐹₀ ni 𝐹₁: si 𝑣ⱼᵣⱼ = 𝑢ᵢⱼ,
-entonces 𝑏ᵢ = 1, así que 𝑢ᵢⱼ no está en 𝐹₀; si 𝑣ⱼᵣⱼ = 𝑤ᵢⱼ,
-entonces 𝑏ᵢ = 0, así que 𝑤ᵢⱼ no está en 𝐹₁.
+Para cada cláusula 𝐷ⱼ, los vértices 𝑠ⱼ¹ y 𝑠ⱼ² deben estar cubiertos.  
+Solo aparecen juntos en ternas de 𝐸₃, así que existe un índice 𝑟ⱼ
+tal que 𝑠ⱼ¹𝑠ⱼ²𝑣ⱼᵣⱼ ∈ 𝑀.
 
-Sea 𝑁 el conjunto de vértices de 𝑍 que aún no están cubiertos por 𝐹₀∪𝐹₁∪𝐹₃.
-Si 𝑝 variables valen 0 y 𝑞 valen 1, 𝐹₀ cubre 𝑝𝑚 vértices de 𝑍,
-𝐹₁ cubre 𝑞𝑚 y 𝐹₃ cubre 𝑚. Por tanto,
+- Si 𝑣ⱼᵣⱼ = 𝑎ᵢⱼ³, entonces ℓⱼᵣⱼ = 𝑥ᵢ.  
+  Su uso impide que la terna correspondiente de 𝐸₀ esté en 𝑀;
+  por lo tanto, se da el caso 1 y 𝑏ᵢ = 1.  
+  Así, ℓⱼᵣⱼ(𝐛) = 1.
+- Si 𝑣ⱼᵣⱼ = 𝑎ᵢⱼ⁴, entonces ℓⱼᵣⱼ = ¬𝑥ᵢ.  
+  Su uso impide la terna correspondiente de 𝐸₁;
+  por lo tanto, se da el caso 0 y 𝑏ᵢ = 0.  
+  También en este caso ℓⱼᵣⱼ(𝐛) = 1.
 
-|𝑁| = |𝑍| − 𝑚(𝑝+𝑞+1) = 2𝑛𝑚 − 𝑚(𝑛+1) = 𝑚(𝑛−1).
+Cada cláusula tiene un literal verdadero, así que 𝐵(𝐛) = 1.
 
-Emparejamos biyectivamente los índices 𝑘 con 𝑁 y
-agregamos a 𝐹₂ las ternas {𝑔ₖ,ℎₖ,𝑓(𝑘)}.
-Son disjuntas de las ya elegidas y entre sí. Así,
-𝐹₀∪𝐹₁∪𝐹₂∪𝐹₃ cubre todos los vértices y es un matching perfecto.
+##### (⇐) 𝐵 es satisfacible ⇒ 𝐻 tiene un matching perfecto
 
-**(⇐)** Sea 𝑀 un matching perfecto de 𝐻.
-Para cada 𝑖, los vértices 𝑎ᵢⱼ y 𝑏ᵢⱼ solo aparecen en ternas de 𝐸₀ o 𝐸₁.
-Si alguna terna de 𝐸₀ los cubre,
-la condición de disjunción fuerza sucesivamente las ternas de 𝐸₀ para todo 𝑗;
-llamamos a esto el caso 0. Si alguna terna de 𝐸₁ los cubre,
-fuerza las de 𝐸₁ para todo 𝑗; es el caso 1.
-Definimos 𝑏ᵢ=0 en el caso 0 y 𝑏ᵢ=1 en el caso 1.
+Sea 𝐛 ∈ {0,1}ⁿ tal que 𝐵(𝐛) = 1.  
+Para cada cláusula 𝐷ⱼ, elegimos un índice 𝑟ⱼ tal que ℓⱼᵣⱼ(𝐛) = 1.  
+Definimos 𝑀 = 𝐹₀ ∪ 𝐹₁ ∪ 𝐹₂ ∪ 𝐹₃,  
 
-Para cada cláusula 𝐷ⱼ, como 𝑠ⱼ y 𝑡ⱼ deben estar cubiertos,
-alguna terna {𝑠ⱼ, 𝑡ⱼ, 𝑣ⱼᵣ} pertenece a 𝑀. Si ℓⱼᵣ = 𝑥ᵢ,
-entonces 𝑣ⱼᵣ = 𝑢ᵢⱼ; su uso impide la terna de 𝐸₀,
-así que se da el caso 1 y 𝑏ᵢ = 1. Luego ℓⱼᵣ(𝐛) = 1. Si ℓⱼᵣ = ¬𝑥ᵢ,
-entonces 𝑣ⱼᵣ = 𝑤ᵢⱼ; su uso impide la terna de 𝐸₁,
-así que se da el caso 0 y 𝑏ᵢ = 0. También en este caso ℓⱼᵣ(𝐛) = 1. Por tanto,
-cada cláusula tiene un literal verdadero y 𝐵(𝐛) = 1. ■
+donde:
+
+- 𝐹₀ = {𝑎ᵢⱼ¹𝑎ᵢⱼ²𝑎ᵢⱼ³ : 𝑏ᵢ = 0, 𝑗 ∈ [𝑚]};
+- 𝐹₁ = {𝑎ᵢⱼ¹𝑎ᵢ,ⱼ₊₁²𝑎ᵢⱼ⁴ : 𝑏ᵢ = 1, 𝑗 ∈ [𝑚]};
+- 𝐹₃ = {𝑠ⱼ¹𝑠ⱼ²𝑣ⱼᵣⱼ : 𝑗 ∈ [𝑚]}.
+
+Las ternas de 𝐹₀ y 𝐹₁ son disjuntas entre sí, pues para cada variable se
+elige un solo caso.  
+También 𝐹₃ es disjunto de ellas:  
+si ℓⱼᵣⱼ = 𝑥ᵢ, como el literal elegido es verdadero,
+𝑏ᵢ = 1 y 𝑣ⱼᵣⱼ = 𝑎ᵢⱼ³ no está cubierto por 𝐹₀. Si ℓⱼᵣⱼ = ¬𝑥ᵢ,
+entonces 𝑏ᵢ = 0 y 𝑣ⱼᵣⱼ = 𝑎ᵢⱼ⁴ no está cubierto por 𝐹₁.
+
+Sea 𝑁 el conjunto de vértices de 𝑋₃ que todavía no están cubiertos por
+𝐹₀ ∪ 𝐹₁ ∪ 𝐹₃.  
+Si 𝑝 variables tienen valor 0 y 𝑞 tienen valor 1, 𝑝 + 𝑞 = 𝑛.  
+Las ternas de 𝐹₀ cubren 𝑝𝑚 vértices de 𝑋₃ y las de 𝐹₁ cubren 𝑞𝑚;
+las de 𝐹₃ cubren otros 𝑚 vértices.
+
+Por lo tanto:
+
+|𝑁| = |𝑋₃| − 𝑚(𝑝 + 𝑞) − 𝑚 = 2𝑛𝑚 − 𝑛𝑚 − 𝑚 = 𝑚(𝑛−1).
+
+Tomamos una biyección 𝑓 : [𝑚(𝑛−1)] → 𝑁 y definimos
+𝐹₂ = {𝑔ₖ¹𝑔ₖ²𝑓(𝑘) : 𝑘 ∈ [𝑚(𝑛−1)]}.  
+Estas ternas son disjuntas de las anteriores porque
+𝑓(𝑘) ∈ 𝑁 y los vértices 𝑔ₖ¹, 𝑔ₖ² solo aparecen en 𝐸₂.  
+Además, son disjuntas entre sí porque 𝑓 es inyectiva.
+
+Así, 𝑀 es un matching.  
+Tiene 𝑝𝑚 + 𝑞𝑚 + 𝑚(𝑛−1) + 𝑚 = 2𝑛𝑚 ternas disjuntas;
+cubre entonces 6𝑛𝑚 vértices,
+que es el total de vértices de 𝐻.  
+Por lo tanto, 𝑀 es perfecto. ■
 
 ---
 
@@ -2008,7 +2072,7 @@ Def. 43 Un código 𝐶 ⊆ {0, 1}^𝑛 corrige hasta 𝑡 errores si
 Def. 44 Dado 𝐶 ⊆ {0, 1}^𝑛, definimos
 𝛿(𝐶) = min{𝑑𝐻 (𝛼, 𝛾) : 𝛼, 𝛾 ∈ 𝐶 ∧ 𝛼 ≠ 𝛾}
 
-Teo. 21 Sea 𝐶 ⊆ {0, 1}^𝑛 y 𝛿 = 𝛿(𝐶). Entonces (
+Teo. 21 Sea 𝐶 ⊆ {0, 1}^𝑛 y 𝛿 = 𝛿(𝐶). Entonces:
 
 1) 𝐶 detecta 𝛿 − 1 errores, pero no detecta 𝛿;
 2) Si 𝑡 = floor((𝛿−1)/2), entonces 𝐶 corrige 𝑡 errores pero no 𝑡 + 1.
