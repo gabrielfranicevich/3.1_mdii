@@ -625,7 +625,98 @@ definimos el network auxiliar (relativo a ƒ) como el network por niveles dado p
 Def. 29 Un flujo en un network 𝑁 = (𝑉, 𝐸, 𝑐) se dice bloqueante si,
 al querer correr greedy a partir de ese flujo, el flujo no puede aumentarse.
 
+#### Distancia en NAs
+
+Teo. 8 La distancia entre 𝓈 y 𝓉 aumenta entre networks auxiliares consecutivos.
+
+Es decir, salvo en el último network auxiliar, donde no llegamos a 𝓉 y la
+distancia entre 𝓈 y 𝓉 es infinita, la cantidad de niveles de un network
+auxiliar es menor que la cantidad de niveles de cualquier network auxiliar
+posterior.
+
+Prueba:
+
+Sean 𝑁𝐴 y 𝑁𝐴' dos networks auxiliares consecutivos. Sea ƒ el flujo
+inmediatamente anterior a construir 𝑁𝐴 y ƒ' el flujo inmediatamente anterior
+a construir 𝑁𝐴'. Es decir, 𝑁𝐴 se construye usando ƒ y 𝑁𝐴' usando ƒ'.
+
+Definimos 𝑑(𝑥) = 𝑑ƒ(𝓈, 𝑥) y 𝑑'(𝑥) = 𝑑ƒ'(𝓈, 𝑥).
+Por Edmonds-Karp, 𝑑(𝑥) ≤ 𝑑'(𝑥) para todo 𝑥. Queremos probar que
+𝑑(𝓉) < 𝑑'(𝓉).
+
+Si 𝓉 no está en 𝑁𝐴', entonces 𝑑'(𝓉) = ∞ > 𝑑(𝓉) y terminamos.
+Supongamos entonces que 𝓉 ∈ 𝑁𝐴'. Existe un camino dirigido
+𝑥₀𝑥₁…𝑥ᵣ entre 𝓈 y 𝓉 en 𝑁𝐴'. Este camino no puede estar en 𝑁𝐴:
+si estuviera, al pasar de ƒ a ƒ' habríamos saturado al menos uno de sus lados,
+porque para terminar de construir 𝑁𝐴 se saturan todos sus caminos.
+Ese lado ya no podría estar en 𝑁𝐴'.
+
+Entonces ocurre uno de estos casos:
+
+1. Algún vértice 𝑥ᵢ no está en 𝑁𝐴.
+2. Todos los vértices 𝑥ᵢ están en 𝑁𝐴, pero falta algún lado
+   →𝑥ᵢ𝑥ᵢ₊₁.
+
+##### Caso 1: algún vértice 𝑥ᵢ no está en 𝑁𝐴
+
+Como 𝓉 está en 𝑁𝐴, 𝑥ᵢ ≠ 𝓉.
+
+En la construcción de 𝑁𝐴 por BFS,
+se incluyen todos los vértices distintos de 𝓉 cuya distancia es menor que 𝑑(𝓉).
+Por lo tanto, si 𝑥ᵢ no está en 𝑁𝐴, tenemos
+𝑑(𝓉) ≤ 𝑑(𝑥ᵢ). Además, por Edmonds-Karp,
+𝑑(𝑥ᵢ) ≤ 𝑑'(𝑥ᵢ).
+
+Como 𝑥₀𝑥₁…𝑥ᵣ es un camino en un network por niveles,
+𝑑'(𝑥ᵢ) = 𝑖. Como 𝑥ᵢ ≠ 𝓉, 𝑖 < 𝑟. Luego:
+
+𝑑(𝓉) ≤ 𝑑(𝑥ᵢ) ≤ 𝑑'(𝑥ᵢ) = 𝑖 < 𝑟 = 𝑑'(𝓉)
+
+Así, 𝑑(𝓉) < 𝑑'(𝓉).
+
+##### Caso 2: todos los vértices están en 𝑁𝐴, pero falta un lado
+
+Tomamos el primer índice 𝑖 para el cual falta →𝑥ᵢ𝑥ᵢ₊₁. Por Edmonds-Karp,
+𝑑(𝑥ᵢ₊₁) ≤ 𝑑'(𝑥ᵢ₊₁).
+
+###### Subcaso A: 𝑑(𝑥ᵢ₊₁) < 𝑑'(𝑥ᵢ₊₁)
+
+Sean 𝑏(𝑥) = 𝑑ƒ(𝑥, 𝓉) y 𝑏'(𝑥) = 𝑑ƒ'(𝑥, 𝓉). Por Edmonds-Karp,
+𝑏(𝑥) ≤ 𝑏'(𝑥), y como el camino mínimo de 𝓈 a 𝓉 pasa por 𝑥,
+𝑑(𝓉) = 𝑑(𝑥) + 𝑏(𝑥) (análogamente para 𝑑' y 𝑏'). Entonces:
+
+𝑑(𝓉) = 𝑑(𝑥ᵢ₊₁) + 𝑏(𝑥ᵢ₊₁)
+≤ 𝑑(𝑥ᵢ₊₁) + 𝑏'(𝑥ᵢ₊₁)
+< 𝑑'(𝑥ᵢ₊₁) + 𝑏'(𝑥ᵢ₊₁) = 𝑑'(𝓉)
+
+Por lo tanto, 𝑑(𝓉) < 𝑑'(𝓉).
+
+###### Subcaso B: 𝑑(𝑥ᵢ₊₁) = 𝑑'(𝑥ᵢ₊₁) = 𝑖 + 1
+
+La porción inicial 𝑥₀𝑥₁…𝑥ᵢ sí está en 𝑁𝐴. Como 𝑁𝐴 es un network por
+niveles, 𝑑(𝑥ᵢ) = 𝑖. Así, 𝑥ᵢ está en el nivel 𝑖 y 𝑥ᵢ₊₁ en el nivel 𝑖 + 1.
+El lado opuesto →𝑥ᵢ₊₁𝑥ᵢ tampoco puede estar en 𝑁𝐴, porque iría de un nivel
+mayor a uno menor.
+
+Como los niveles permiten el lado →𝑥ᵢ𝑥ᵢ₊₁ pero este no está en 𝑁𝐴,
+ocurre una de estas situaciones:
+
+1. →𝑥ᵢ𝑥ᵢ₊₁ pertenece al network original y está saturado bajo ƒ.
+2. →𝑥ᵢ₊₁𝑥ᵢ pertenece al network original y está vacío bajo ƒ.
+
+Sin embargo, →𝑥ᵢ𝑥ᵢ₊₁ sí está en 𝑁𝐴'. En el primer caso, para desaturarlo
+al pasar de ƒ a ƒ' hubo que usarlo en sentido backward; eso requiere que
+→𝑥ᵢ₊₁𝑥ᵢ estuviera en 𝑁𝐴, contradicción. En el segundo caso, para enviar
+flujo por →𝑥ᵢ₊₁𝑥ᵢ, ese lado también tendría que estar en 𝑁𝐴, contradicción.
+
+El subcaso B es imposible. En todos los casos posibles resulta
+𝑑(𝓉) < 𝑑'(𝓉), como queríamos demostrar. ■
+
 #### Complejidad de Dinitz
+
+Teo. 9 La complejidad de Dinitz, tanto en su versión original como occidental es 𝑂(𝑛²𝑚)
+
+Prueba:
 
 cmp(Dinitz) = cmp(Even) =
 (cmp(hallar blocking flow) + cmp(construir 𝑁𝐴)) * cantidad de 𝑁𝐴s
@@ -731,91 +822,6 @@ while (1) {
 
 ∵ cmp(Even) = max(𝑂(𝑚), cmp(hallar blocking flow)) * 𝑂(𝑛)
 ⇒ cmp(Even) = max(𝑂(𝑚), 𝑂(𝑛𝑚)) × 𝑂(𝑛) = 𝑂(𝑛𝑚) × 𝑂(𝑛) = 𝑂(𝑛²𝑚) ■
-
-#### Distancia en NAs
-
-Teo. 8 La distancia entre 𝓈 y 𝓉 aumenta entre networks auxiliares consecutivos.
-
-Es decir, salvo en el último network auxiliar, donde no llegamos a 𝓉 y la
-distancia entre 𝓈 y 𝓉 es infinita, la cantidad de niveles de un network
-auxiliar es menor que la cantidad de niveles de cualquier network auxiliar
-posterior.
-
-Prueba:
-
-Sean 𝑁𝐴 y 𝑁𝐴' dos networks auxiliares consecutivos. Sea ƒ el flujo
-inmediatamente anterior a construir 𝑁𝐴 y ƒ' el flujo inmediatamente anterior
-a construir 𝑁𝐴'. Es decir, 𝑁𝐴 se construye usando ƒ y 𝑁𝐴' usando ƒ'.
-
-Definimos 𝑑(𝑥) = 𝑑ƒ(𝓈, 𝑥) y 𝑑'(𝑥) = 𝑑ƒ'(𝓈, 𝑥).
-Por Edmonds-Karp, 𝑑(𝑥) ≤ 𝑑'(𝑥) para todo 𝑥. Queremos probar que
-𝑑(𝓉) < 𝑑'(𝓉).
-
-Si 𝓉 no está en 𝑁𝐴', entonces 𝑑'(𝓉) = ∞ > 𝑑(𝓉) y terminamos.
-Supongamos entonces que 𝓉 ∈ 𝑁𝐴'. Existe un camino dirigido
-𝑥₀𝑥₁…𝑥ᵣ entre 𝓈 y 𝓉 en 𝑁𝐴'. Este camino no puede estar en 𝑁𝐴:
-si estuviera, al pasar de ƒ a ƒ' habríamos saturado al menos uno de sus lados,
-porque para terminar de construir 𝑁𝐴 se saturan todos sus caminos.
-Ese lado ya no podría estar en 𝑁𝐴'.
-
-Entonces ocurre uno de estos casos:
-
-1. Algún vértice 𝑥ᵢ no está en 𝑁𝐴.
-2. Todos los vértices 𝑥ᵢ están en 𝑁𝐴, pero falta algún lado
-   →𝑥ᵢ𝑥ᵢ₊₁.
-
-##### Caso 1: algún vértice 𝑥ᵢ no está en 𝑁𝐴
-
-Como 𝓉 está en 𝑁𝐴, 𝑥ᵢ ≠ 𝓉. En la construcción de 𝑁𝐴 por BFS,
-se incluyen todos los vértices distintos de 𝓉 cuya distancia es menor que
-𝑑(𝓉). Por lo tanto, si 𝑥ᵢ no está en 𝑁𝐴, tenemos
-𝑑(𝓉) ≤ 𝑑(𝑥ᵢ). Además, por Edmonds-Karp,
-𝑑(𝑥ᵢ) ≤ 𝑑'(𝑥ᵢ).
-
-Como 𝑥₀𝑥₁…𝑥ᵣ es un camino en un network por niveles,
-𝑑'(𝑥ᵢ) = 𝑖. Como 𝑥ᵢ ≠ 𝓉, 𝑖 < 𝑟. Luego:
-
-𝑑(𝓉) ≤ 𝑑(𝑥ᵢ) ≤ 𝑑'(𝑥ᵢ) = 𝑖 < 𝑟 = 𝑑'(𝓉)
-
-Así, 𝑑(𝓉) < 𝑑'(𝓉).
-
-##### Caso 2: todos los vértices están en 𝑁𝐴, pero falta un lado
-
-Tomamos el primer índice 𝑖 para el cual falta →𝑥ᵢ𝑥ᵢ₊₁. Por Edmonds-Karp,
-𝑑(𝑥ᵢ₊₁) ≤ 𝑑'(𝑥ᵢ₊₁).
-
-###### Subcaso A: 𝑑(𝑥ᵢ₊₁) < 𝑑'(𝑥ᵢ₊₁)
-
-Sean 𝑏(𝑥) = 𝑑ƒ(𝑥, 𝓉) y 𝑏'(𝑥) = 𝑑ƒ'(𝑥, 𝓉). Por Edmonds-Karp,
-𝑏(𝑥) ≤ 𝑏'(𝑥), y como el camino mínimo de 𝓈 a 𝓉 pasa por 𝑥,
-𝑑(𝓉) = 𝑑(𝑥) + 𝑏(𝑥) (análogamente para 𝑑' y 𝑏'). Entonces:
-
-𝑑(𝓉) = 𝑑(𝑥ᵢ₊₁) + 𝑏(𝑥ᵢ₊₁)
-≤ 𝑑(𝑥ᵢ₊₁) + 𝑏'(𝑥ᵢ₊₁)
-< 𝑑'(𝑥ᵢ₊₁) + 𝑏'(𝑥ᵢ₊₁) = 𝑑'(𝓉)
-
-Por lo tanto, 𝑑(𝓉) < 𝑑'(𝓉).
-
-###### Subcaso B: 𝑑(𝑥ᵢ₊₁) = 𝑑'(𝑥ᵢ₊₁) = 𝑖 + 1
-
-La porción inicial 𝑥₀𝑥₁…𝑥ᵢ sí está en 𝑁𝐴. Como 𝑁𝐴 es un network por
-niveles, 𝑑(𝑥ᵢ) = 𝑖. Así, 𝑥ᵢ está en el nivel 𝑖 y 𝑥ᵢ₊₁ en el nivel 𝑖 + 1.
-El lado opuesto →𝑥ᵢ₊₁𝑥ᵢ tampoco puede estar en 𝑁𝐴, porque iría de un nivel
-mayor a uno menor.
-
-Como los niveles permiten el lado →𝑥ᵢ𝑥ᵢ₊₁ pero este no está en 𝑁𝐴,
-ocurre una de estas situaciones:
-
-1. →𝑥ᵢ𝑥ᵢ₊₁ pertenece al network original y está saturado bajo ƒ.
-2. →𝑥ᵢ₊₁𝑥ᵢ pertenece al network original y está vacío bajo ƒ.
-
-Sin embargo, →𝑥ᵢ𝑥ᵢ₊₁ sí está en 𝑁𝐴'. En el primer caso, para desaturarlo
-al pasar de ƒ a ƒ' hubo que usarlo en sentido backward; eso requiere que
-→𝑥ᵢ₊₁𝑥ᵢ estuviera en 𝑁𝐴, contradicción. En el segundo caso, para enviar
-flujo por →𝑥ᵢ₊₁𝑥ᵢ, ese lado también tendría que estar en 𝑁𝐴, contradicción.
-
-El subcaso B es imposible. En todos los casos posibles resulta
-𝑑(𝓉) < 𝑑'(𝓉), como queríamos demostrar. ■
 
 ### Wave (Tarjan)
 
@@ -1741,7 +1747,7 @@ donde cada cláusula o disyunción tiene tres literales:
 
 𝐷ⱼ = (ℓⱼ₁ ∨ ℓⱼ₂ ∨ ℓⱼ₃) para 1 ≤ 𝑗 ≤ 𝑚
 
-con 2𝑛 literales ℓⱼᵣ ∈ {𝑥ᵢ, ¬𝑥ᵢ} para algún 𝑖 ∈ {1, …, 𝑛} y 𝑟 ∈ {1, 2, 3}.
+con 2𝑛 literales ℓⱼᵣ ∈ {𝑥ᵢ, 𝑥̅ᵢ} para algún 𝑖 ∈ {1, …, 𝑛} y 𝑟 ∈ {1, 2, 3}.
 
 Construimos a partir de 𝐵 un grafo 𝐺 = (𝑉, 𝐸) dando sus vértices y sus lados:
 
