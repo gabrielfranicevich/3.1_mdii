@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+if [ "$#" -ne 3 ]; then
+  echo "Uso: $0 <a> <b> <c>" >&2
+  echo "Rangos: a in [0..6], b in [0..2], c in [0..8]" >&2
+  exit 1
+fi
+
+a="$1"
+b="$2"
+c="$3"
+
+for val_name in "a:$a:6" "b:$b:2" "c:$c:8"; do
+  name="${val_name%%:*}"
+  rest="${val_name#*:}"
+  val="${rest%%:*}"
+  max="${rest#*:}"
+
+  if ! [[ "$val" =~ ^[0-9]+$ ]] || [ "$val" -lt 0 ] || [ "$val" -gt "$max" ]; then
+    echo "Error: '$name' debe ser un entero entre 0 y $max." >&2
+    exit 1
+  fi
+done
+
+awk -v a="$a" -v b="$b" -v c="$c" '
+BEGIN {
+  qa = 6 - a
+  qb = 2 - b
+  qc = 8 - c
+
+  num0 = 4 * qa * qb + qa * qc + 3 * qb * qc
+  num2 = 4 * a * b + a * c + 3 * b * c
+  num1 = 144 - num0 - num2
+
+  den = 144
+
+  p0 = (num0 / den) * 100
+  p1 = (num1 / den) * 100
+  p2 = (num2 / den) * 100
+  p_aprob = p1 + p2
+
+  printf "(%.0f%%, %.0f%%, %.0f%%) (%.2f%% de aprobar)\n", p0, p1, p2, p_aprob
+}'
